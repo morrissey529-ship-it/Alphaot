@@ -21,4 +21,24 @@
     '</svg></span>'+
     '<span class="alpha-crews-nav-label" aria-hidden="true">Crews</span>';
   ieas.insertAdjacentElement('afterend',link);
+
+  // GitHub Pages may briefly cache the old crew selector on mobile/PWA.
+  // Keep the same permanent URL: only the navigation request uses a
+  // short-lived query parameter, which the home page removes on arrival.
+  // No crew page, officer data or rotation behavior is changed.
+  function navigateFreshOnClick(anchor){
+    anchor.addEventListener('click',event=>{
+      if(event.defaultPrevented||event.button>0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      const target=anchor.getAttribute('href');
+      if(!target)return;
+      try{
+        const url=new URL(target,window.location.href);
+        if(url.origin!==window.location.origin)return;
+        url.searchParams.set('_ot_home_refresh',String(Date.now()));
+        anchor.href=url.href;
+      }catch(_){}
+    });
+  }
+  navigateFreshOnClick(link);
+  navigateFreshOnClick(home);
 })();
