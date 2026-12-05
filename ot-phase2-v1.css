@@ -1,0 +1,56 @@
+/* Phase 2 usability information, shared presentation across the four live OT crews.
+   No list sorting, permission or rotation logic. */
+#alphaListPanel .ot-phase2-panel,
+.ot-phase2-panel{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:9px 17px!important;flex-wrap:wrap!important;
+  margin:0 1px 9px!important;padding:10px 13px!important;
+  border:1px solid #3c5d75!important;border-left:3px solid #74b5d9!important;
+  border-radius:8px!important;background:#12283a!important;
+  box-shadow:inset 0 1px 0 #d8eeff10!important;
+  color:#e7f3fb!important;
+}
+.ot-phase2-block{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 230px}
+.ot-phase2-kicker{
+  color:#96bcd2;font:700 10px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  letter-spacing:.09em;
+}
+#otPhase2BlockDate{
+  display:block;color:#f1f9ff;
+  font:740 clamp(14px,1.8vw,17px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:-.012em!important;
+}
+.ot-phase2-detail{
+  font:510 11px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:#a3c2d5;
+}
+.ot-phase2-freshness{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:34px;padding:6px 9px;
+  border:1px solid #436477;border-radius:7px;
+  background:#152f40;
+  color:#d5e6f1;
+  font:620 11px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+.ot-phase2-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#8eaac1}
+.ot-phase2-freshness[data-state="ready"] .ot-phase2-dot{background:#72d5a2}
+.ot-phase2-freshness[data-state="loading"] .ot-phase2-dot{background:#efc774}
+.ot-phase2-freshness[data-state="error"] .ot-phase2-dot,
+.ot-phase2-freshness[data-state="offline"] .ot-phase2-dot{background:#f4a3a3}
+.ot-phase2-save-feedback{
+  margin:0 1px 10px;padding:11px 12px;
+  border-radius:8px;border:1px solid #487e77;
+  border-left:3px solid #74d0ac;
+  background:#173630;color:#ddf6e9;
+  font:630 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+.ot-phase2-save-feedback[data-state="verify"]{
+  background:#3b2f1c;border-color:#80623c;color:#ffedc7;
+}
+.ot-phase2-save-feedback[hidden]{display:none!important}
+@media(max-width:700px){
+  .ot-phase2-panel{padding:9px 11px!important;gap:8px!important}
+  .ot-phase2-block{flex-basis:100%!important}
+  .ot-phase2-freshness{width:100%!important;min-height:30px!important}
+  .ot-phase2-detail{font-size:10px!important}
+}
