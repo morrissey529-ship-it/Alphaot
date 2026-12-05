@@ -1,69 +1,236 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c1827"><meta name="description" content="Braidwood Security Overtime — one entry point for Alpha, Bravo, Charlie, Delta, and Power crews.">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Braidwood OT">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1826">
+<meta name="description" content="Braidwood Security Overtime. Choose your crew to open its separate live overtime page.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Braidwood OT">
 <title>Braidwood Security Overtime | Select Your Crew</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ecf5fd;background:#09121e;font-synthesis:none}
-*{box-sizing:border-box}html{min-height:100%;background:#09121e}body{margin:0;min-height:100vh;background:radial-gradient(ellipse 90% 42% at 95% -10%,#25465a87,transparent),radial-gradient(ellipse 75% 33% at 0% 85%,#1b31443b,transparent),#09121e}
-button,a{-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px solid #a4d8f0;outline-offset:3px}
-.wrap{max-width:1070px;margin:0 auto;padding:26px clamp(18px,4vw,42px) 44px}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:25px;border-bottom:1px solid #3a566b}
-.brand{display:flex;gap:15px;align-items:center;min-width:0}.mark{display:grid;place-items:center;width:59px;height:59px;border:1px solid #5f90a7;border-radius:15px;background:linear-gradient(165deg,#22445b,#0e2235);color:#baddec;box-shadow:0 4px 22px #0002}
-.brandcopy strong{font-size:clamp(16px,3vw,20px);line-height:1.15;letter-spacing:.06em;display:block}.brandcopy span{display:block;text-transform:uppercase;font-size:10px;color:#9bb9ca;letter-spacing:.19em;margin-top:7px}
-.preview{border:1px solid #536c7e;background:#182d40;color:#d3e5f2;border-radius:99px;padding:7px 11px;font-size:10px;letter-spacing:.09em;font-weight:750;white-space:nowrap}
-.hero{padding:clamp(42px,7vw,73px) 0 31px;max-width:840px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;color:#80b6d7;font-size:11px;font-weight:780}.hero h1{font-size:clamp(35px,6vw,64px);letter-spacing:-.038em;line-height:1.05;margin:15px 0 16px;color:#f1f8fc}.hero h1 span{color:#a8cbde}.hero p{font-size:clamp(15px,2vw,18px);line-height:1.65;color:#b7ccd9;margin:0;max-width:650px}
-.section-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 15px;margin:13px 0 17px}.section-head h2{font-size:17px;letter-spacing:.01em;margin:0}.section-head p{font-size:12px;color:#91b1c3;margin:0}
-.crews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.crew{--accent:#9ab5c6;text-decoration:none;color:inherit;position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:211px;overflow:hidden;padding:19px 18px 17px;border:1px solid #3c5870;border-radius:17px;background:linear-gradient(155deg,#193349,#111f30 72%);box-shadow:0 7px 24px #0002;transition:transform .18s,border-color .18s,box-shadow .18s}
-.crew::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent)}
-.crew:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 34px #0004}.crew:active{transform:translateY(0)}
-.crew .topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.crew .monogram{display:grid;place-items:center;border:1px solid #69869b70;border-radius:10px;background:#29425578;color:var(--accent);width:43px;height:43px;font-size:21px;font-weight:850;letter-spacing:-.04em}
-.crew .num{font-size:11px;color:#92aec1;font-weight:650}
-.crew h3{font-size:25px;margin:20px 0 5px;letter-spacing:-.025em;font-weight:760}
-.crew p{font-size:12px;color:#a4bece;margin:0 0 15px}
-.crew .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #3a5668;padding-top:13px;font-size:11px;font-weight:700;color:#c5ddeb}
-.crew .foot svg{color:var(--accent);transition:transform .2s}.crew:hover .foot svg{transform:translateX(4px)}
-.crew.alpha{--accent:#96b8db}.crew.bravo{--accent:#c4a6da}.crew.charlie{--accent:#b1c99a}.crew.delta{--accent:#d2b78e}
-.power{display:flex;gap:19px;align-items:center;padding:19px 23px;margin-top:14px;border-radius:17px;border:1px solid #496477;background:linear-gradient(105deg,#193649,#111f30 70%);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
-.power:hover{border-color:#dfcb97;transform:translateY(-2px)}.power .picon{color:#e6c88e;background:#4b483a6e;border-radius:12px;border:1px solid #8e825f60;padding:14px;display:grid;place-items:center}
-.power .powercopy{flex:1}.power h3{font-size:20px;margin:0 0 4px}.power p{font-size:12px;color:#a7bdcc;margin:0}.power .r{display:flex;align-items:center;gap:7px;color:#ebd7ae;font-size:12px;font-weight:750;white-space:nowrap}
-.note{margin:24px 0 0;padding:14px 16px;border-radius:12px;background:#10283a9a;border:1px solid #35536a;color:#bfd5e4;font-size:13px;line-height:1.6}
-.note strong{color:#edf6fa}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #304859;margin-top:35px;padding-top:17px;color:#849eaf;font-size:11px}
-@media(max-width:780px){.crews{grid-template-columns:repeat(2,minmax(0,1fr))}.crew{min-height:197px}.hero{padding-top:38px}.mast{padding-bottom:18px}}
-@media(max-width:430px){.wrap{padding-left:16px;padding-right:16px}.mark{width:49px;height:49px}.mark svg{width:44px;height:44px}.brandcopy strong{font-size:15px}.brandcopy span{font-size:9px;letter-spacing:.1em}.preview{font-size:9px;padding:6px 9px}.crew{min-height:187px;padding:14px}.crew h3{font-size:21px}.crew p{font-size:11px}.power{padding:15px;gap:12px}.power .picon{padding:10px}.power h3{font-size:18px}.power .r{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.crew,.crew .foot svg,.power{transition:none!important}}
+:root{
+  color-scheme:dark;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
+  background:#0b1826;color:#eaf4fb;
+  font-synthesis:none;
+  -webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:#0b1826}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(ellipse 80% 46% at 100% 0%,#22465b4a,transparent 68%),#0b1826;
+}
+a{-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid #a6ddff;outline-offset:4px}
+.container{width:min(100%,1080px);margin:0 auto;padding:22px clamp(16px,3.4vw,36px) 28px}
+.site-head{
+  display:flex;align-items:center;gap:13px;
+  padding:0 0 20px;border-bottom:1px solid #334f64;
+}
+.emblem{
+  flex:none;display:grid;place-items:center;
+  width:49px;height:49px;border:1px solid #6488a3;border-radius:13px;
+  background:#183549;color:#c6e5f4;
+}
+.emblem svg{width:33px;height:33px}
+.identity{min-width:0}
+.identity strong{
+  display:block;line-height:1.12;
+  color:#f2f8fd;font-size:clamp(17px,2.2vw,21px);font-weight:790;letter-spacing:.01em;
+}
+.identity small{
+  display:block;margin-top:4px;
+  color:#a7c2d2;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:680;
+}
+.intro{margin:25px 0 19px}
+.intro .eyebrow{font-size:11px;font-weight:760;color:#98beda;letter-spacing:.12em;text-transform:uppercase}
+.intro h1{
+  margin:7px 0 6px;
+  font-size:clamp(26px,4.7vw,39px);font-weight:800;line-height:1.13;
+  letter-spacing:-.04em;color:#f3f9ff;
+}
+.intro p{
+  color:#b3ccda;font-size:clamp(12px,1.7vw,14px);
+  line-height:1.45;margin:0;
+}
+.crew-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.crew{
+  --accent:#9fbdd4;
+  display:flex;flex-direction:column;position:relative;isolation:isolate;
+  overflow:hidden;min-width:0;min-height:166px;
+  border:1px solid #3f5c72;border-radius:13px;
+  background:linear-gradient(150deg,#1a3347 0%,#122537 74%);
+  padding:18px 18px 14px;
+  color:inherit;text-decoration:none;
+  transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.crew::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:var(--accent);
+}
+.crew:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent);box-shadow:0 9px 25px #0004;
+}
+.crew:active{transform:translateY(0)}
+.crew.alpha{--accent:#8dbbe6}
+.crew.bravo{--accent:#c9ade7}
+.crew.charlie{--accent:#abd0aa}
+.crew.delta{--accent:#e1c195}
+.crew-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.crew-symbol{
+  display:grid;place-items:center;
+  width:39px;height:39px;flex:none;
+  background:#ffffff0b;border:1px solid #ffffff20;
+  border-radius:9px;color:var(--accent);font-size:20px;font-weight:820;
+}
+.crew-arrow{width:21px;height:21px;color:#bdd7e6}
+.crew h2{
+  margin:17px 0 2px;
+  font-size:clamp(19px,2.2vw,24px);line-height:1.14;
+  letter-spacing:-.028em;font-weight:790;
+}
+.crew p{margin:auto 0 0;padding-top:5px;color:#b2cbd9;font-size:12px;font-weight:550}
+.secondary{margin-top:18px;display:grid;gap:14px}
+.section-label{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  color:#9fbccc;font-size:11px;font-weight:720;
+  letter-spacing:.08em;text-transform:uppercase;
+  margin:0 1px 9px;
+}
+.power{
+  display:flex;align-items:center;gap:13px;min-height:81px;
+  border:1px solid #526474;border-radius:12px;
+  background:#132839;text-decoration:none;color:inherit;
+  padding:14px 16px;
+  transition:border-color .15s;
+}
+.power:hover,.contract:hover{border-color:#a3c6da}
+.power-icon,.contract-icon{
+  display:grid;place-items:center;flex:none;
+  width:41px;height:41px;border:1px solid #637d8e;border-radius:10px;
+  background:#1e3b4c;color:#bcdbe9;
+}
+.power-icon{color:#e4c48c;border-color:#8a7757;background:#3b372c}
+.power-icon svg,.contract-icon svg{width:23px;height:23px}
+.secondary-copy{min-width:0;flex:1}
+.secondary-copy strong{display:block;font-size:16px;font-weight:740;line-height:1.3}
+.secondary-copy span{display:block;margin-top:3px;font-size:12px;color:#aac6d5;line-height:1.3}
+.trailing{
+  width:19px;height:19px;flex:none;color:#bdd9e8;
+}
+.contract{
+  display:flex;gap:13px;align-items:center;
+  min-height:81px;padding:14px 16px;
+  background:#142c3d;color:inherit;text-decoration:none;
+  border:1px solid #46687e;border-radius:12px;
+  transition:border-color .15s;
+}
+.resources{margin-top:23px}
+.footer{
+  display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;
+  margin-top:27px;padding-top:16px;
+  color:#87a8b9;border-top:1px solid #2b4557;
+  font-size:11px;line-height:1.45;
+}
+@media(max-width:750px){
+  .crew-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .crew{min-height:151px;padding:14px 14px 13px}
+  .crew h2{margin-top:14px}
+  .intro{margin:19px 0 16px}
+}
+@media(max-width:400px){
+  .container{padding:16px 14px 25px}
+  .site-head{padding-bottom:15px}
+  .emblem{width:43px;height:43px}
+  .emblem svg{width:28px;height:28px}
+  .identity strong{font-size:16px}
+  .identity small{font-size:10px}
+  .intro h1{font-size:27px}
+  .crew{min-height:143px;padding:13px 12px 12px}
+  .crew-symbol{width:35px;height:35px;font-size:18px}
+  .crew h2{font-size:20px}
+  .crew p{font-size:11px}
+  .power,.contract{min-height:74px;padding:12px}
+  .secondary-copy strong{font-size:15px}
+  .secondary-copy span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.crew,.power,.contract{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="site-head">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2.5 27.5 7v9.1c0 7.2-4.9 11.1-11.5 14-6.6-2.9-11.5-6.8-11.5-14V7L16 2.5Z" stroke="currentColor" stroke-width="1.7"/>
+        <path d="m10 16 4.3 4.2L22.6 11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="identity">
+      <strong>Braidwood Security</strong>
+      <small>Overtime Operations</small>
+    </div>
+  </header>
 
-/* Signed union agreement resource: a separate destination, not a sixth crew. */
-.resources-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:27px 0 12px}
-.resources-head h2{font-size:17px;margin:0;letter-spacing:.01em}.resources-head span{font-size:12px;color:#96b7c9}
-.contract-card{display:flex;gap:17px;align-items:center;padding:21px 22px;border:1px solid #618ba2;border-radius:17px;background:linear-gradient(120deg,#1c4059,#10293b 85%);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
-.contract-card:hover{border-color:#a4d7e9;transform:translateY(-2px);box-shadow:0 9px 30px #0003}
-.contract-icon{width:54px;height:54px;border-radius:13px;background:#2c6179;border:1px solid #70a6c0;display:grid;place-items:center;flex:none;color:#d5edf6}
-.contract-copy{min-width:0;flex:1}.contract-copy .eyebrow{font-size:10px;letter-spacing:.13em;margin:0 0 6px;color:#a9dbe9}.contract-copy h3{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
-.contract-copy p{color:#b6cfdc;font-size:12px;line-height:1.5;margin:0}
-.contract-open{white-space:nowrap;font-size:12px;font-weight:750;color:#c5e7f5}
-@media(max-width:530px){.contract-card{padding:16px 15px;gap:12px}.contract-icon{width:44px;height:44px}.contract-copy h3{font-size:18px}.contract-open{font-size:0}.contract-open svg{width:21px;height:21px}}
-</style></head>
-<body><div class="wrap">
-<header class="mast"><div class="brand"><div class="mark"><svg viewBox="0 0 56 56" width="56" height="56" fill="none" aria-hidden="true"><path d="M28 3 48 11v16c0 11.8-7.8 20.7-20 26C15.8 47.7 8 38.8 8 27V11L28 3Z" stroke="currentColor" stroke-width="2.6"/><path d="m20 33 8-17 8 17M23 27h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 39h22" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg></div><div class="brandcopy"><strong>BRAIDWOOD SECURITY</strong><span>Overtime Operations</span></div></div><span class="preview">PREVIEW</span></header>
-<main><section class="hero"><div class="eyebrow">One system · Five crews</div><h1>Braidwood Security <span>Overtime</span></h1><p>All crew overtime rotations in one place. Choose a crew to open its live list. Existing accounts, call numbers, overtime history and updates stay connected.</p></section>
-<div class="section-head"><h2>Select your crew</h2><p>Tap a crew to open its overtime page</p></div>
-<div class="crews">
-<a class="crew alpha" href="../" aria-label="Open Alpha Crew Overtime"><span class="topline"><span class="monogram">A</span><span class="num">01 / 05</span></span><h3>Alpha</h3><p>Day-shift overtime</p><span class="foot">Open live crew <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="crew bravo" href="../bravo/" aria-label="Open Bravo Crew Overtime"><span class="topline"><span class="monogram">B</span><span class="num">02 / 05</span></span><h3>Bravo</h3><p>Day-shift overtime</p><span class="foot">Open live crew <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="crew charlie" href="../charlie/" aria-label="Open Charlie Crew Overtime"><span class="topline"><span class="monogram">C</span><span class="num">03 / 05</span></span><h3>Charlie</h3><p>Night-shift overtime</p><span class="foot">Open live crew <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<a class="crew delta" href="../delta/" aria-label="Open Delta Crew Overtime"><span class="topline"><span class="monogram">D</span><span class="num">04 / 05</span></span><h3>Delta</h3><p>Night-shift overtime</p><span class="foot">Open live crew <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <main>
+    <section class="intro" aria-labelledby="chooseCrew">
+      <div class="eyebrow">Braidwood Security Overtime</div>
+      <h1 id="chooseCrew">Select Your Crew</h1>
+      <p>Each crew maintains its own overtime rotation. Open your crew's list below.</p>
+    </section>
+
+    <nav class="crew-grid" aria-label="Choose your overtime crew">
+      <a class="crew alpha" href="../" aria-label="Open Alpha Crew Overtime">
+        <span class="crew-top"><span class="crew-symbol" aria-hidden="true">A</span><svg class="crew-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Alpha</h2><p>Day Shift</p>
+      </a>
+      <a class="crew bravo" href="../bravo/" aria-label="Open Bravo Crew Overtime">
+        <span class="crew-top"><span class="crew-symbol" aria-hidden="true">B</span><svg class="crew-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Bravo</h2><p>Day Shift</p>
+      </a>
+      <a class="crew charlie" href="../charlie/" aria-label="Open Charlie Crew Overtime">
+        <span class="crew-top"><span class="crew-symbol" aria-hidden="true">C</span><svg class="crew-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Charlie</h2><p>Night Shift</p>
+      </a>
+      <a class="crew delta" href="../delta/" aria-label="Open Delta Crew Overtime">
+        <span class="crew-top"><span class="crew-symbol" aria-hidden="true">D</span><svg class="crew-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Delta</h2><p>Night Shift</p>
+      </a>
+    </nav>
+
+    <section class="secondary" aria-label="Power Crew">
+      <div>
+        <div class="section-label">Additional crew</div>
+        <a class="power" href="./power/" aria-label="Open Power Crew preview; rules pending">
+          <span class="power-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m13 2-8 11h6l-1 9 9-13h-6V2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <span class="secondary-copy"><strong>Power Crew</strong><span>Preview · Rules pending</span></span>
+          <svg class="trailing" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="resources" aria-label="Union resources">
+      <div class="section-label">Union resources</div>
+      <a class="contract" href="./contract/" aria-label="Read the signed 2024 through 2027 union contract">
+        <span class="contract-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M14 3v5h5M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        <span class="secondary-copy"><strong>Union Contract</strong><span>Signed agreement · 2024–2027 · Searchable</span></span>
+        <svg class="trailing" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Braidwood Security Overtime</span>
+    <span>Separate crew lists · Existing links unchanged</span>
+  </footer>
 </div>
-<a class="power" href="./power/" aria-label="Open Power Crew preview"><span class="picon"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13 2-8 11h6l-1 9 9-13h-6l0-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="powercopy"><h3>Power Crew</h3><p>Haberkorn · Dedicated preview · Rules to be added</p></span><span class="r">05 / 05 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-<div class="resources-head"><h2>Union resources</h2><span>For all Braidwood security officers</span></div>
-<a class="contract-card" href="./contract/" aria-label="Open the signed NUNSO union contract for 2024 through 2027">
-<span class="contract-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M14 3v5h5M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-<span class="contract-copy"><div class="eyebrow">SIGNED AGREEMENT · 2024–2027</div><h3>Union Contract</h3><p>Search the complete 27 articles, wages, benefits, appendices and letters. Every table-of-contents item links to its place in the agreement.</p></span>
-<span class="contract-open">Read contract <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" style="vertical-align:middle"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a>
-<div class="note"><strong>Shared live data.</strong> A change made from any of the existing crew links also appears when opened through this page. This is an additional entrance to the current system, not a second set of officer records.</div>
-</main><footer><span>Braidwood Security Overtime · Preview</span><span>Current crew links remain unchanged</span></footer>
-</div></body></html>
+</body>
+</html>
