@@ -232,5 +232,16 @@ a:focus-visible{outline:3px solid #a6ddff;outline-offset:4px}
     <span>Separate crew lists · Existing links unchanged</span>
   </footer>
 </div>
+<script>
+/* Temporary fresh-navigation query is never part of the saved or shared URL. */
+(function(){
+  try{
+    var url=new URL(window.location.href);
+    if(!url.searchParams.has('_ot_home_refresh'))return;
+    url.searchParams.delete('_ot_home_refresh');
+    window.history.replaceState(window.history.state,'',url.pathname+url.search+url.hash);
+  }catch(_){}
+})();
+</script>
 </body>
 </html>
