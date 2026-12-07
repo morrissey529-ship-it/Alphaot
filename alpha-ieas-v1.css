@@ -96,3 +96,46 @@
 .ieas-toolbar-actions [hidden],.ieas-reorder-hint[hidden]{display:none!important}
 .ieas-reorder-hint{margin:0;padding:10px 13px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:9px;background:var(--surface);color:var(--muted);line-height:1.5}
 @media(max-width:430px){.ieas-toolbar{align-items:flex-start}.ieas-toolbar-actions{gap:5px}.ieas-toolbar-actions button{padding:7px 9px;font-size:11px}}
+
+
+/* IE/AS one-tap manual move controls for Admins.
+   Buttons change only the independent underlying IE/AS rotation. */
+#alphaIEASPanel .ieas-card-tools .ieas-move-actions{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:6px!important;margin-right:auto!important;
+}
+#alphaIEASPanel .ieas-card-tools .ieas-move-actions button[data-ieas-action="move-up"],
+#alphaIEASPanel .ieas-card-tools .ieas-move-actions button[data-ieas-action="move-down"]{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:43px!important;min-height:40px!important;
+  padding:6px 10px!important;
+  background:#244863!important;
+  border:1px solid #669abd!important;
+  border-radius:8px!important;
+  color:#f0f9ff!important;
+  font-size:20px!important;line-height:1!important;font-weight:750!important;
+}
+#alphaIEASPanel .ieas-card-tools .ieas-move-actions button:disabled{
+  opacity:.35!important;cursor:not-allowed!important;
+}
+#alphaIEASPanel .ieas-rotation-meta{
+  display:block!important;margin:4px 0 0!important;
+  color:#a7d4ef!important;
+  font:600 11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  letter-spacing:.01em!important;
+}
+#alphaIEASPanel .ieas-reorder-hint{
+  margin:5px 0 10px!important;
+  padding:8px 11px!important;
+  border-color:#406982!important;
+  background:#122b3e!important;
+  color:#c6dceb!important;
+  font-size:12px!important;
+}
+@media(max-width:430px){
+  #alphaIEASPanel .ieas-card-tools .ieas-move-actions button[data-ieas-action="move-up"],
+  #alphaIEASPanel .ieas-card-tools .ieas-move-actions button[data-ieas-action="move-down"]{
+    min-width:40px!important;min-height:42px!important;
+    padding:6px 9px!important;
+  }
+}
