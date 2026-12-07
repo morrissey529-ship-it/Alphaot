@@ -87,8 +87,12 @@
     const shown=reorderMode?rotation:roster;
     const reorderButton=document.getElementById('ieasReorderView');
     reorderButton.hidden=!canMove();
-    reorderButton.textContent=reorderMode?'Done Reordering':'Reorder All';
-    document.getElementById('ieasReorderHint').hidden=!reorderMode;
+    reorderButton.textContent=reorderMode?'Done Reordering':'Show Full Rotation';
+    const reorderHint=document.getElementById('ieasReorderHint');
+    reorderHint.hidden=!canMove();
+    if(canMove())reorderHint.textContent=reorderMode
+      ?'Full underlying IE/AS rotation, including unavailable and Off Shift officers. Use ↑, ↓, or Move to change the order; select Done to return to the availability view.'
+      :'Use ↑ or ↓ to move an officer one place in the underlying IE/AS rotation. The full rotation view opens automatically so you can see the new position. Unavailable officers can temporarily appear lower in the availability view.';
     const active=roster.filter(available).length;
     const vacation=roster.filter(o=>o.status==='Vacation').length;
     const unavailable=roster.length-active;
@@ -102,6 +106,8 @@
       const editable=canEdit()&&isAvailable;
       const statusClass=currentStatus.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
       const badge='<span class="ieas-badge '+(isAvailable?'ieas-active':'ieas-unavailable')+' ieas-status-'+statusClass+'">'+safe(currentStatus)+'</span>';
+      const positionNote=canMove()&&!reorderMode
+        ?'<div class="ieas-rotation-meta">Rotation position #'+safe(o.position)+'</div>':'';
       const note=o.vacation_unavailable?' · Vacation booked; skipped for the upcoming block':(o.status==='Vacation'&&o.vacation_return_date?' · Returns '+prettyDate(o.vacation_return_date):'');
       const last=recentSummary(o);
       const history='<button type="button" class="dark ieas-utility" data-ieas-action="history" data-officer-id="'+safe(o.id)+'">History</button>';
@@ -112,8 +118,8 @@
       const movable=canMove()&&moveTargets.length>0;
       const moveTools=movable?[
         '<div class="ieas-move-actions" aria-label="Move '+safe(o.name)+' on the IE/AS rotation">',
-        reorderMode?'<button type="button" class="dark" data-ieas-action="move-up" data-officer-id="'+safe(o.id)+'" aria-label="Move '+safe(o.name)+' up" title="Move up" '+(rowIndex>0?'':'disabled')+'>↑</button>':'',
-        reorderMode?'<button type="button" class="dark" data-ieas-action="move-down" data-officer-id="'+safe(o.id)+'" aria-label="Move '+safe(o.name)+' down" title="Move down" '+(rowIndex<rotation.length-1?'':'disabled')+'>↓</button>':'',
+        '<button type="button" class="dark" data-ieas-action="move-up" data-officer-id="'+safe(o.id)+'" aria-label="Move '+safe(o.name)+' up one IE/AS rotation position" title="Move up one rotation position" '+(rowIndex>0?'':'disabled')+'>↑</button>',
+        '<button type="button" class="dark" data-ieas-action="move-down" data-officer-id="'+safe(o.id)+'" aria-label="Move '+safe(o.name)+' down one IE/AS rotation position" title="Move down one rotation position" '+(rowIndex<rotation.length-1?'':'disabled')+'>↓</button>',
         '<button type="button" class="dark" data-ieas-action="move-open" data-officer-id="'+safe(o.id)+'">Move</button>',
         '</div>'
       ].join(''):'';
@@ -149,6 +155,7 @@
             '<div class="ieas-person">',
               '<div class="ieas-name-line"><strong>'+safe(o.name)+'</strong>'+badge+'</div>',
               '<div class="ieas-last">'+last+safe(note)+'</div>',
+              positionNote,
               (o.call_number?'<div class="ieas-call">Call # '+safe(o.call_number)+'</div>':''),
             '</div>',
           '</div>',
@@ -184,7 +191,7 @@
     moveBusy=true;
     button.disabled=true;
     try{
-      await api('/rest/v1/rpc/ieas_manual_move',{
+      const result=await api('/rest/v1/rpc/ieas_manual_move',{
         method:'POST',
         body:JSON.stringify({
           p_officer_id:officerId,p_anchor_id:anchorId,
@@ -192,7 +199,8 @@
         })
       });
       await load(true);
-      notify('IE/AS position saved. Future worked assignments will still update the rotation.');
+      const savedPosition=Number(result?.new_position);
+      notify('IE/AS moved: '+source.name+(Number.isInteger(savedPosition)&&savedPosition>0?' · rotation #'+savedPosition:'')+'. OT list unchanged.');
     }catch(error){
       notify('Unable to move officer: '+error.message);
     }finally{
@@ -263,12 +271,18 @@
       return;
     }
     if(action==='move-up'||action==='move-down'){
-      if(!reorderMode||!canMove())return;
+      if(!canMove())return;
+      const officerId=button.dataset.officerId;
       const rotation=rotationRows();
-      const position=rotation.findIndex(o=>o.id===button.dataset.officerId);
+      const position=rotation.findIndex(o=>o.id===officerId);
       const adjacent=rotation[position+(action==='move-up'?-1:1)];
       if(position<0||!adjacent)return;
-      return void moveOfficer(button.dataset.officerId,adjacent.id,action==='move-up'?'before':'after',button);
+      // Always show the true underlying rotation after a direct move; the
+      // default availability-sorted view can temporarily hide its effect.
+      if(!reorderMode){reorderMode=true;render();}
+      const row=Array.from(cards.children).find(node=>node.dataset.officerId===officerId);
+      const visibleButton=row?.querySelector('[data-ieas-action="'+action+'"]')||button;
+      return void moveOfficer(officerId,adjacent.id,action==='move-up'?'before':'after',visibleButton);
     }
     if(action==='move-open'){
       if(!canMove())return;
