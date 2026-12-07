@@ -1,0 +1,30 @@
+/* OJT Initial date management UI only; no OT sorting or eligibility styles. */
+#initialDateDlg{
+  width:min(92vw,470px);
+  max-height:min(86vh,700px);
+  overflow-y:auto;
+  border:1px solid #456c85;
+  border-radius:12px;
+  padding:0;
+  background:#102537;
+  color:#edf7ff;
+  box-shadow:0 24px 65px #000a;
+}
+#initialDateDlg::backdrop{background:#030810c9}
+#initialDateDlg .modal{padding:22px 21px}
+#initialDateDlg h2{margin:0 0 10px;font-size:19px;color:#eef8ff;font-weight:760}
+#initialDateDlg .help{color:#b8cfe0;font-size:12px;line-height:1.45}
+#initialDateDlg label{font-size:13px;color:#d5e7f3;font-weight:700}
+#initialDateDlg input[type="date"]{
+  display:block;width:100%;min-height:44px;
+  background:#0b1d2b;color:#edf7ff;border:1px solid #5d809b;
+  border-radius:8px;color-scheme:dark;padding:10px;
+  font-size:16px;
+}
+#initialDateDlg .row{margin-top:16px}
+#initialDateDlg .row button{min-height:42px;border-radius:7px;font-size:13px}
+#initialDateFeedback{min-height:15px;margin-top:8px;color:#ffc4c4;font-size:12px}
+.initial-on-activation-note{
+  padding:9px 12px;border:1px solid #496c85;border-radius:8px;
+  background:#132a3d;color:#c9e1f0;font-size:12px;line-height:1.5;
+}
