@@ -15,7 +15,7 @@
     'Jury Duty':'jc',
     'OJT':'ojtc',
     'Unavailable':'uc',
-    'Called Off Today':'cotc'
+    'Called Off':'cotc'
   };
   const datedReasons=new Set(['Vacation','Bereavement','Military','Bonding','Jury Duty']);
   function centralDate(){
@@ -34,7 +34,9 @@
     // today unless today itself is a booked vacation date.
     if(datedReasons.has(reason))return reason;
     if(reason==='Unavailable Today')return 'Unavailable';
-    if(reason==='Called Off Today')return 'Called Off Today';
+    if(reason==='Called Off Today'||reason==='Called Off'||
+       officer.called_off_date===day||
+       (officer.temporarily_unavailable_date===day&&['Called Off Today','Called Off'].includes(officer.temporarily_unavailable_reason)))return 'Called Off';
 
     const status=String(officer.status||'');
     if(status==='Off Shift'||status==='OJT')return status;
@@ -52,16 +54,17 @@
     return status==='Active'?'Active':'Unavailable';
   }
   function ensureCalledOffTotal(){
-    if(document.getElementById('cotc'))return;
+    const existing=document.getElementById('cotc');
+    if(existing){const label=existing.closest('.stat')?.querySelector('span');if(label)label.textContent='Called Off';return;}
     const stats=document.querySelector('.infoHub .stats')||document.querySelector('.stats');
     if(!stats)return;
     const tile=document.createElement('div');
     tile.className='stat';
-    tile.innerHTML='<b id="cotc">0</b><span>Called Off Today</span>';
+    tile.innerHTML='<b id="cotc">0</b><span>Called Off</span>';
     stats.appendChild(tile);
   }
   function updateDailyTotals(){
-    if(typeof officers==='undefined'||!Array.isArray(officers)||!officers.length)return;
+    if(typeof officers==='undefined'||!Array.isArray(officers))return;
     ensureCalledOffTotal();
     const day=centralDate();
     const counts=Object.fromEntries(Object.keys(totals).map(x=>[x,0]));
@@ -82,6 +85,7 @@
   const originalRender=render;
   render=function(){
     const result=originalRender.apply(this,arguments);
+    document.querySelectorAll('select[id^="a-"] option').forEach(option=>{if(option.value==='Called Off Today')option.remove();});
     updateDailyTotals();
     return result;
   };
