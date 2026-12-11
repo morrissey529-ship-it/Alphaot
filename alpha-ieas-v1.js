@@ -61,6 +61,7 @@
     if(o.status==='Bonding')return 'Bonding';
     if(o.status==='Jury Duty')return 'Jury Duty';
     if(o.status==='Bereavement'||(o.bereavement_start_date&&o.bereavement_return_date&&today()>=o.bereavement_start_date&&today()<o.bereavement_return_date))return 'Bereavement';
+    if(o.leave_unavailable)return o.leave_type||'Scheduled Leave';
     if(o.vacation_unavailable)return 'Upcoming Vacation';
     if(!available(o))return 'Unavailable Today';
     return 'Active';
