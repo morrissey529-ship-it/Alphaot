@@ -106,7 +106,7 @@ button:hover,.buttonlink:hover{background:#2a526c}.mutedbtn{background:transpare
 <div class="cardHeader"><div class="cardTitle"><h3 id="officerName">Haberkorn</h3><p>Existing Power Crew officer · shared live record</p></div><span class="status" id="officerStatus">—</span></div>
 <div class="detail"><div><div class="miniLabel">Call Number</div><div class="bigValue" id="callNumber">—</div></div><div><div class="miniLabel">Recent Rotation Activity</div><div class="bigValue" id="latestEvent">—</div></div></div>
 <div class="recent"><h4>Recent activity</h4><ul id="recentList"></ul></div>
-<div id="editPanel" hidden><div class="editTitle">Update Haberkorn's status</div><label for="newStatus">Action / Status</label><select id="newStatus"><option>Active</option><option>Off Shift</option><option>OJT</option></select><div class="editActions"><button type="button" onclick="saveStatus()" id="saveStatusButton">Save Status</button></div><p>For now, this page supports status changes only. OT assignments and Power-specific rotation rules remain in the existing system until defined. Changing OJT back to Active uses the existing Initial reentry rule.</p></div>
+<div id="editPanel" hidden><div class="editTitle">Update Haberkorn's status</div><label for="newStatus">Action / Status</label><select id="newStatus"><option>Active</option><option>Off Shift</option><option>OJT</option><option>Called Off</option></select><div id="callOffDateField" hidden><label for="callOffDate">Date</label><input type="date" id="callOffDate"></div><div class="editActions"><button type="button" onclick="saveStatus()" id="saveStatusButton">Save Status</button></div><p>For now, this page supports status changes only. OT assignments and Power-specific rotation rules remain in the existing system until defined. Changing OJT back to Active uses the existing Initial reentry rule.</p></div>
 </article>
 </div>
 <p id="message" role="status" aria-live="polite"></p>
@@ -172,12 +172,14 @@ async function refresh(){
    if(refreshAgain){refreshAgain=false;refresh()}
  }
 }
+function centralToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function syncCallOffDate(){const visible=$('newStatus').value==='Called Off';$('callOffDateField').hidden=!visible;if(visible&&!$('callOffDate').value)$('callOffDate').value=centralToday()}
 function render(){
  if(!officer)return;
  $('record').hidden=false;
  $('officerName').textContent=officer.name;
  const st=officer.status||'Unknown';
- $('officerStatus').textContent=st;
+ $('officerStatus').textContent=officer.today_unavailable_reason==='Called Off Today'?'Called Off Today':st;
  $('officerStatus').className='status'+(st==='Active'?' active':st==='OJT'?' ojt':'');
  $('callNumber').textContent=Number.isInteger(officer.call_number)?'#'+officer.call_number:'Not assigned';
  const last=officer.display_event_type;
@@ -198,8 +200,10 @@ function render(){
  }
  const editing=role==='admin'||role==='editor';
  $('editPanel').hidden=!editing;
- if(['Active','Off Shift','OJT'].includes(st))$('newStatus').value=st;
+ if(officer.today_unavailable_reason==='Called Off Today')$('newStatus').value='Called Off';
+ else if(['Active','Off Shift','OJT'].includes(st))$('newStatus').value=st;
  else {$('newStatus').selectedIndex=-1}
+ syncCallOffDate();
 }
 async function refreshRole(){
  const stored=session();
@@ -242,19 +246,21 @@ function signOut(){
 async function saveStatus(){
  if(!(role==='admin'||role==='editor')||!officer)return inform('Admin or Editor sign-in required.');
  const newStatus=$('newStatus').value;
- if(!['Active','Off Shift','OJT'].includes(newStatus))return inform('Select Active, Off Shift, or OJT.');
+ if(!['Active','Off Shift','OJT','Called Off'].includes(newStatus))return inform('Select Active, Off Shift, OJT, or Called Off.');
+ if(newStatus==='Called Off'&&!$('callOffDate').value)return inform('Select the call-off date.');
  if(newStatus===officer.status)return inform('The officer is already marked '+newStatus+'.');
  const btn=$('saveStatusButton');btn.disabled=true;inform('Saving live status…');
  try{
    const previous=officer.status;
    await api('/rest/v1/rpc/alpha_apply_action_auth','POST',{
-     p_officer_id:OFFICER_ID,p_action:newStatus,p_event_date:null,p_vacation_return_date:null
+     p_officer_id:OFFICER_ID,p_action:newStatus,p_event_date:newStatus==='Called Off'?$('callOffDate').value:null,p_vacation_return_date:null
    },true);
    inform('Status saved to the shared live record.');
    await refresh();
  }catch(error){inform('Unable to save: '+esc(error?.message||error))}
  finally{btn.disabled=false}
 }
+$('newStatus').addEventListener('change',syncCallOffDate);
 $('loginForm').addEventListener('submit',logIn);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshRole();refresh()}});
 setInterval(()=>{if(!document.hidden&&!busy&&!$('signInModal').hidden)return;
