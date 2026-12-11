@@ -1,0 +1,19 @@
+/* Scheduled leave dates share the current officer editing style.
+   No changes to OT / IEAS rotation or ranking presentation. */
+.scheduledLeaveEditor{margin:9px 0;padding:12px;border:1px solid #446882;border-radius:9px;background:#112739;color:#edf6fd}
+.scheduledLeaveEditor[hidden]{display:none!important}
+.scheduled-leave-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:5px 12px;padding-bottom:9px;border-bottom:1px solid #344d63}
+.scheduled-leave-heading strong{font-size:13px;color:#edf8ff}
+.scheduled-leave-heading small{font-size:11px;color:#b3d1e1}
+.scheduled-leave-add{display:flex;flex-wrap:wrap;align-items:end;gap:9px;margin:11px 0}
+.scheduled-leave-add label{flex:1 1 170px;font-size:12px;color:#d6e5ef}
+.scheduled-leave-add input{display:block;max-width:100%;min-height:43px;width:100%;margin-top:5px;padding:7px 10px;background:#0a1b29;border:1px solid #5b819a;border-radius:7px;color:#fff;color-scheme:dark}
+.scheduled-leave-add button{min-height:43px;padding:8px 14px;white-space:nowrap}
+.scheduled-leave-title{margin:10px 0 6px;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:#a6c9dc}
+.scheduled-leave-pills{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}
+.scheduled-leave-pill{display:inline-flex;gap:7px;align-items:center;background:#1e4156;border:1px solid #547d96;color:#e6f5ff;border-radius:7px;padding:6px 8px;font-size:12px}
+.scheduled-leave-pill button{padding:0 3px;min-height:22px;min-width:22px;border:0;background:transparent;color:#ffe0d4;font-size:18px;cursor:pointer}
+.scheduled-leave-muted{font-size:12px;color:#9ebbcf}
+.scheduled-leave-info{font-size:11px;color:#aac8d9;margin:12px 0 0;line-height:1.5}
+.badge.scheduled-leave-current{background:#553d26;color:#ffe0ab;border:1px solid #967549}
+@media(max-width:450px){.scheduledLeaveEditor{padding:10px}.scheduled-leave-add button{width:100%}}
