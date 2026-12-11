@@ -54,7 +54,7 @@
     const day=centralDate();
     const counts=Object.fromEntries(Object.keys(totals).map(x=>[x,0]));
     for(const officer of officers){
-      if(officer.archived||officer.crew==='Power')continue;
+      if(officer.archived)continue; // Keep the existing crew roster's headcount scope.
       const category=dailyCategory(officer,day);
       if(Object.prototype.hasOwnProperty.call(counts,category))counts[category]++;
     }
