@@ -63,6 +63,7 @@
     if(o.status==='Bereavement'||(o.bereavement_start_date&&o.bereavement_return_date&&today()>=o.bereavement_start_date&&today()<o.bereavement_return_date))return 'Bereavement';
     if(o.leave_unavailable)return o.leave_type||'Scheduled Leave';
     if(o.vacation_unavailable)return 'Upcoming Vacation';
+    if(!available(o)&&o.temporarily_unavailable_reason==='Called Off Today')return 'Called Off Today';
     if(!available(o))return 'Unavailable Today';
     return 'Active';
   }
