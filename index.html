@@ -371,6 +371,7 @@ function chg(id){
  }
  if(a==='Vacation')renderVacationSelection(id);
  if((a==='Volunteer OT'||a==='Required OT')&&document.getElementById('d-'+id))document.getElementById('d-'+id).value=getOTTargetDate();
+ if(a==='Called Off'&&document.getElementById('d-'+id))document.getElementById('d-'+id).value=today();
 }
 async function apply(id){
  try{
