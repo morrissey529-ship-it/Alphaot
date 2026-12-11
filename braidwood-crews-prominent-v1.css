@@ -2,12 +2,16 @@
    Shared by Alpha / Bravo / Charlie / Delta only.
    Presentation-only: this file does not modify OT or IE/AS state. */
 .app>header .crewHomeNav{
+  position:fixed!important;
+  top:auto!important;bottom:26px!important;
+  right:26px!important;left:auto!important;
+  z-index:1350!important;
   display:flex!important;
   align-items:center!important;
   justify-content:flex-end!important;
-  margin:0 0 10px!important;
+  margin:0!important;
   padding:0!important;
-  width:100%!important;
+  width:auto!important;
 }
 .app>header .crewHomeNav .crewHomeLink{
   display:inline-flex!important;
@@ -15,19 +19,19 @@
   justify-content:center!important;
   flex:0 0 auto!important;
   gap:9px!important;
-  min-height:47px!important;
-  padding:10px 19px!important;
+  min-height:58px!important;
+  padding:13px 25px!important;
   border:1px solid #f1d697!important;
   border-radius:11px!important;
   background:linear-gradient(145deg,#f4d390 0%,#d8a951 100%)!important;
   color:#192535!important;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
-  font-size:14px!important;
+  font-size:17px!important;
   font-weight:830!important;
   letter-spacing:.01em!important;
   text-shadow:none!important;
   text-decoration:none!important;
-  box-shadow:0 3px 14px #0006,inset 0 1px 0 #fff7!important;
+  box-shadow:0 7px 26px #0009,0 0 0 3px #f4d39029,inset 0 1px 0 #fff7!important;
   transition:filter .14s ease,transform .14s ease!important;
 }
 .app>header .crewHomeNav .crewHomeLink:hover{
@@ -50,32 +54,9 @@
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
 }
+/* Mobile navigation already has its own five-button dock. Keep it unchanged. */
 @media(max-width:700px){
-  .app>header .crewHomeNav{margin-bottom:8px!important}
-  .app>header .crewHomeNav .crewHomeLink{
-    min-height:45px!important;
-    padding:9px 17px!important;
-    font-size:14px!important;
-  }
-  /* Make the existing docked Crews destination unmistakable, while retaining
-     the same five-tab layout and all established tab handlers. */
-  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link{
-    background:linear-gradient(160deg,#f1d08c,#d6a34a)!important;
-    border:1px solid #e7c380!important;
-    box-shadow:0 0 0 1px #f8d99b2c,0 3px 12px #0006!important;
-    color:#172638!important;
-  }
-  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link .alpha-crews-nav-icon,
-  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link .alpha-crews-nav-label{
-    color:#172638!important;
-  }
-  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link .alpha-crews-nav-label{
-    font-weight:820!important;
-    font-size:12px!important;
-  }
-  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link:active{
-    background:#ffe0a0!important;
-  }
+  .app>header .crewHomeNav{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
   .app>header .crewHomeNav .crewHomeLink{transition:none!important}
