@@ -14,7 +14,8 @@
     'Bonding':'bnc',
     'Jury Duty':'jc',
     'OJT':'ojtc',
-    'Unavailable':'uc'
+    'Unavailable':'uc',
+    'Called Off Today':'cotc'
   };
   const datedReasons=new Set(['Vacation','Bereavement','Military','Bonding','Jury Duty']);
   function centralDate(){
@@ -33,6 +34,7 @@
     // today unless today itself is a booked vacation date.
     if(datedReasons.has(reason))return reason;
     if(reason==='Unavailable Today')return 'Unavailable';
+    if(reason==='Called Off Today')return 'Called Off Today';
 
     const status=String(officer.status||'');
     if(status==='Off Shift'||status==='OJT')return status;
@@ -49,8 +51,18 @@
       return 'Unavailable';
     return status==='Active'?'Active':'Unavailable';
   }
+  function ensureCalledOffTotal(){
+    if(document.getElementById('cotc'))return;
+    const stats=document.querySelector('.infoHub .stats')||document.querySelector('.stats');
+    if(!stats)return;
+    const tile=document.createElement('div');
+    tile.className='stat';
+    tile.innerHTML='<b id="cotc">0</b><span>Called Off Today</span>';
+    stats.appendChild(tile);
+  }
   function updateDailyTotals(){
     if(typeof officers==='undefined'||!Array.isArray(officers)||!officers.length)return;
+    ensureCalledOffTotal();
     const day=centralDate();
     const counts=Object.fromEntries(Object.keys(totals).map(x=>[x,0]));
     for(const officer of officers){
