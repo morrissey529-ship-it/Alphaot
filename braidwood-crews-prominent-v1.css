@@ -1,0 +1,82 @@
+/* Braidwood Security Overtime — prominent crew directory navigation.
+   Shared by Alpha / Bravo / Charlie / Delta only.
+   Presentation-only: this file does not modify OT or IE/AS state. */
+.app>header .crewHomeNav{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+  width:100%!important;
+}
+.app>header .crewHomeNav .crewHomeLink{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  gap:9px!important;
+  min-height:47px!important;
+  padding:10px 19px!important;
+  border:1px solid #f1d697!important;
+  border-radius:11px!important;
+  background:linear-gradient(145deg,#f4d390 0%,#d8a951 100%)!important;
+  color:#192535!important;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:830!important;
+  letter-spacing:.01em!important;
+  text-shadow:none!important;
+  text-decoration:none!important;
+  box-shadow:0 3px 14px #0006,inset 0 1px 0 #fff7!important;
+  transition:filter .14s ease,transform .14s ease!important;
+}
+.app>header .crewHomeNav .crewHomeLink:hover{
+  filter:brightness(1.1)!important;
+  color:#192535!important;
+  border-color:#fff0c0!important;
+}
+.app>header .crewHomeNav .crewHomeLink:active{transform:translateY(1px)!important}
+.app>header .crewHomeNav .crewHomeLink:focus-visible{
+  outline:3px solid #c4ecff!important;
+  outline-offset:3px!important;
+}
+.app>header .crewHomeNav .crewHomeLink svg{
+  display:block!important;
+  width:20px!important;height:20px!important;
+  flex:none!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.9!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+@media(max-width:700px){
+  .app>header .crewHomeNav{margin-bottom:8px!important}
+  .app>header .crewHomeNav .crewHomeLink{
+    min-height:45px!important;
+    padding:9px 17px!important;
+    font-size:14px!important;
+  }
+  /* Make the existing docked Crews destination unmistakable, while retaining
+     the same five-tab layout and all established tab handlers. */
+  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link{
+    background:linear-gradient(160deg,#f1d08c,#d6a34a)!important;
+    border:1px solid #e7c380!important;
+    box-shadow:0 0 0 1px #f8d99b2c,0 3px 12px #0006!important;
+    color:#172638!important;
+  }
+  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link .alpha-crews-nav-icon,
+  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link .alpha-crews-nav-label{
+    color:#172638!important;
+  }
+  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link .alpha-crews-nav-label{
+    font-weight:820!important;
+    font-size:12px!important;
+  }
+  body>.alpha-tabs.alpha-bottom-navigation .alpha-crews-nav-link:active{
+    background:#ffe0a0!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .app>header .crewHomeNav .crewHomeLink{transition:none!important}
+}
