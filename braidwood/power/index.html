@@ -85,19 +85,17 @@ button:hover,.buttonlink:hover{background:#2a526c}.mutedbtn{background:transpare
   fill:none;stroke:currentColor;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round;
 }
-@media(max-width:700px){
-  .wrap>nav .back{display:none}
-  body>.crewHomeFloating{
-    gap:9px;min-height:48px;
-    padding:10px 22px;
-    border:1px solid #f1d697;border-radius:12px;
-    background:linear-gradient(145deg,#f4d390,#d8a951);
-    color:#192535;font-size:14px;font-weight:830;
-    box-shadow:0 5px 20px #000a,inset 0 1px 0 #fff7;
+/* Mobile keeps the original fixed Back to Crews button and position. */
+@media(min-width:701px){
+  .wrap>nav .back{
+    position:fixed;right:26px;bottom:26px;top:auto;left:auto;
+    z-index:30;min-height:58px;padding:13px 25px;
+    font-size:17px;
+    box-shadow:0 7px 26px #0009,0 0 0 3px #f4d39029,inset 0 1px 0 #fff7;
   }
 }
 </style></head>
-<body><a class="crewHomeFloating" href="../" aria-label="Crews — open crew selection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg><span>Crews</span></a><div class="wrap">
+<body><a class="crewHomeFloating" href="../" aria-label="Back to Crews">← Back to Crews</a><div class="wrap">
 <nav><span class="brand">POWER CREW</span><span class="preview">PREVIEW</span><a class="back" href="../" aria-label="Crews — open crew selection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg><span>Crews</span></a></nav>
 <main>
 <section class="hero"><div class="eyebrow">05 / 05 · Existing Alpha-backed record</div><h1>Power Crew</h1><p class="subtitle">A dedicated page for Haberkorn. This preview reads the same live officer record used by Alpha, so status changes and history stay synchronized.</p></section>
