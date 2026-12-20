@@ -41,9 +41,9 @@
     '<details><summary>View officer totals</summary><div class="co-rows"></div></details><p class="co-status" role="status"></p>';
   panel.append(card);
   const detail=card.querySelector('details'),summary=card.querySelector('summary'),rows=card.querySelector('.co-rows'),year=card.querySelector('.co-year'),total=card.querySelector('.co-total span'),status=card.querySelector('.co-status');
-  let sequence=0,activeToken=null,loading=false;
+  let sequence=0,activeToken=null,loading=false,snapshot=null;
   function clear(){
-    sequence++;loading=false;activeToken=null;
+    sequence++;loading=false;activeToken=null;snapshot=null;
     card.hidden=true;detail.open=false;rows.replaceChildren();
     total.textContent='—';status.textContent='';
     summary.textContent='View officer totals';
@@ -56,11 +56,11 @@
     line.append(label,amount);return line;
   }
   function visible(){return power||!panel.hidden}
-  async function refresh(){
+  async function refresh(background=false){
     const token=adapter.token();
     if(!adapter.isAdmin()||!token){clear();return}
     if(activeToken&&activeToken!==token)clear();
-    if(!visible()||loading)return;
+    if(!visible()||loading||(background&&!window.braidwoodQuietRefresh.canRefresh()))return;
     const nonce=++sequence;loading=true;activeToken=token;
     card.hidden=false;
     if(!rows.children.length)status.textContent='Loading call-off totals…';
@@ -68,19 +68,25 @@
       const data=await adapter.fetch();
       if(nonce!==sequence||!adapter.isAdmin()||token!==adapter.token())return;
       if(data?.crew!==crew||!Array.isArray(data.officers)||!Number.isInteger(data.year))throw Error('Invalid call-off statistics response');
-      year.textContent=data.year+' year to date · Admin only · Resets January 1';
-      total.textContent=String(data.crew_total);
-      summary.textContent='View '+data.officers.length+' officer totals';
-      const fragment=document.createDocumentFragment();
-      fragment.append(row('Officer','Count',true));
-      for(const o of data.officers)fragment.append(row(String(o.name),Number(o.called_off)||0));
-      rows.replaceChildren(fragment);
+      if(background&&!window.braidwoodQuietRefresh.canRefresh())return;
+      const signature=JSON.stringify(data);
+      if(signature!==snapshot){
+        window.braidwoodQuietRefresh.preserveScroll(()=>{
+          year.textContent=data.year+' year to date · Admin only · Resets January 1';
+          total.textContent=String(data.crew_total);
+          summary.textContent='View '+data.officers.length+' officer totals';
+          const fragment=document.createDocumentFragment();
+          fragment.append(row('Officer','Count',true));
+          for(const o of data.officers)fragment.append(row(String(o.name),Number(o.called_off)||0));
+          rows.replaceChildren(fragment);
+        });
+        snapshot=signature;
+      }
       status.textContent=data.year===2026?'Tracking started December 19, 2026.':'';
     }catch(error){
       if(nonce!==sequence)return;
-      if(!adapter.isAdmin()||adapter.token()!==token){clear();return}
-      rows.replaceChildren();total.textContent='—';
-      status.textContent='Unable to load call-off totals. Refresh to try again.';
+      if(!adapter.isAdmin()||adapter.token()!==token||error.status===401||error.status===403){clear();return}
+      status.textContent=snapshot?'Unable to refresh. Showing last loaded call-off totals.':'Unable to load call-off totals. Refresh to try again.';
     }finally{if(nonce===sequence)loading=false}
   }
   const mode=document.getElementById(power?'roleLabel':'topMode');
@@ -89,7 +95,7 @@
   document.getElementById('alphaStatsTab')?.addEventListener('click',()=>setTimeout(refresh,0));
   document.getElementById('alphaStatsRefresh')?.addEventListener('click',()=>void refresh());
   window.addEventListener('storage',e=>{if(e.key==='alpha_session'){clear();setTimeout(refresh,0)}});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
-  setInterval(()=>{if(!document.hidden)void refresh()},15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true)});
+  setInterval(()=>{if(!document.hidden)void refresh(true)},60000);
   void refresh();
 })();
