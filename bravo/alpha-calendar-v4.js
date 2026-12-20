@@ -290,6 +290,7 @@
     }
   }, true);
   function renderTrainingMonths() {
+    trainingDatesContainer.querySelectorAll('details[data-training-month]').forEach(d=>trainingMonthOpenStates.set(d.dataset.trainingMonth,d.open));
     const grouped = Object.create(null);
     for (const iso of Object.keys(tactical)) {
       const key = iso.slice(0,7);
@@ -304,7 +305,8 @@
     }).join('') : '<p class="alpha-training-empty">No Training dates have been added.</p>';
   }
   renderTrainingMonths();
-  async function loadTrainingCalendar(){
+  async function loadTrainingCalendar(background=false){
+    if(background&&!window.braidwoodQuietRefresh.canRefresh())return;
     const rows=await api('/rest/v1/rpc/alpha_training_calendar',{
       method:'POST',auth:false,body:'{}'
     });
@@ -314,9 +316,10 @@
       if(!item||typeof item.name!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))continue;
       (grouped[item.date]||=([])).push(item.name);
     }
+    if(background&&(calendarPanel.hidden||!window.braidwoodQuietRefresh.canRefresh()))return;
+    const changed=JSON.stringify(grouped)!==JSON.stringify(tactical);
     tactical=grouped;
-    renderCalendar();
-    renderTrainingMonths();
+    if(!background||changed)window.braidwoodQuietRefresh.preserveScroll(()=>{renderCalendar();renderTrainingMonths()});
   }
   const trainingEditClick=event=>{
     const target=event.target.closest('[data-move-training]');
@@ -342,6 +345,7 @@
     return {days,spots,average:days?(spots/days).toFixed(2):'0.00'};
   }
   function renderOTHistory(grouped) {
+    otHistoryContainer.querySelectorAll('details[data-ot-month]').forEach(d=>monthOpenStates.set(d.dataset.otMonth,d.open));
     const months = Object.keys(grouped).sort().reverse();
     if (!months.length) {
       otHistoryContainer.innerHTML = '<p class="alpha-training-empty">No recorded OT assignments in the displayed history range.</p>';
@@ -358,8 +362,9 @@
   }
   // Read the independent, read-only OT history without changing any assignments.
   // The existing RPC limits reads to 63 days, so request successive 60-day windows.
-  async function loadOTHistory() {
-    if (historyLoading) return;
+  let historySnapshot=null;
+  async function loadOTHistory(background=false) {
+    if (historyLoading||(background&&!window.braidwoodQuietRefresh.canRefresh())) return;
     const request = ++historyRequest;
     historyLoading = true;
     if (!historyInitialized) otHistoryContainer.innerHTML = '<p class="alpha-training-empty">Loading OT history…</p>';
@@ -397,9 +402,13 @@
           grouped[monthKey][item.date].push({name:item.name,code:item.code,status:item.status==='called_off'?'called_off':'assigned'});
         }
       }
+      if(background&&(statsPanel.hidden||!window.braidwoodQuietRefresh.canRefresh()))return;
+      const signature=JSON.stringify(grouped);
+      if(!historyInitialized||signature!==historySnapshot){
+        window.braidwoodQuietRefresh.preserveScroll(()=>{renderOTHistory(grouped);window.alphaOTStatsRender?.(grouped)});
+        historySnapshot=signature;
+      }
       historyInitialized = true;
-      renderOTHistory(grouped);
-      window.alphaOTStatsRender?.(grouped);
 
     } catch(error) {
       if (request === historyRequest) {
@@ -411,7 +420,8 @@
     }
   }
   // Read-only monthly OT lookup. This never inserts/edits events or touches rotation.
-  async function loadCalendarOT() {
+  async function loadCalendarOT(background=false) {
+    if(background&&!window.braidwoodQuietRefresh.canRefresh())return;
     const request = ++otRequest;
     const year = month.getUTCFullYear(), mi = month.getUTCMonth();
     const offset = month.getUTCDay();
@@ -419,10 +429,9 @@
     const cellCount = Math.ceil((offset + dayCount) / 7) * 7;
     const from = new Date(Date.UTC(year, mi, 1-offset)).toISOString().slice(0,10);
     const through = new Date(Date.UTC(year, mi, cellCount-offset)).toISOString().slice(0,10);
-    otByDate = Object.create(null);
+    if(!background){otByDate=Object.create(null);otError=''}
     otLoading = true;
-    otError = '';
-    renderCalendar();
+    if(!background)renderCalendar();
     try {
       const records = await api('/rest/v1/rpc/alpha_calendar_ot', {
         method: 'POST', auth: false,
@@ -435,14 +444,16 @@
         if (!item || !/^\d{4}-\d{2}-\d{2}$/.test(item.date) || typeof item.name !== 'string' || !['V','R'].includes(item.code)) continue;
         (grouped[item.date] ||= []).push({name:item.name,code:item.code,status:item.status==='called_off'?'called_off':'assigned'});
       }
+      if(background&&!window.braidwoodQuietRefresh.canRefresh())return;
+      const changed=JSON.stringify(grouped)!==JSON.stringify(otByDate)||!!otError;
       otByDate = grouped;
       otError = '';
+      otLoading=false;
+      if(!background||changed)window.braidwoodQuietRefresh.preserveScroll(()=>renderCalendar());
     } catch (error) {
       if (request !== otRequest || calendarPanel.hidden) return;
-      otError = 'Unable to load OT assignments. Select Calendar/Training again to retry.';
-    }
-    otLoading = false;
-    renderCalendar();
+      if(!background){otError = 'Unable to load OT assignments. Select Calendar/Training again to retry.';otLoading=false;renderCalendar()}
+    } finally {if(request===otRequest)otLoading=false}
   }
   calendarDays.addEventListener('click', event => {
     const otButton = event.target.closest('[data-ot-date]');
@@ -483,7 +494,7 @@
       try{renderTrainingMonths()}catch(error){console.error('Training list:',error)}
       Promise.resolve().then(()=>loadCalendarOT()).catch(error=>console.error('OT calendar:',error));
       Promise.resolve().then(()=>loadTrainingCalendar()).catch(error=>console.error('Training calendar:',error));
-    }else{otRequest++;}
+    }else{otRequest++;otLoading=false;}
     if(index===3){
       window.alphaOTMonthlyRefresh?.();
       Promise.resolve().then(()=>loadOTHistory()).catch(error=>console.error('OT Stats:',error));
@@ -519,16 +530,16 @@
     loadCalendarOT();
   });
   function refreshToday() {
-    if (!document.hidden && !calendarPanel.hidden && renderedToday !== centralToday()) renderCalendar();
+    if (!calendarPanel.hidden && renderedToday !== centralToday() && window.braidwoodQuietRefresh.canRefresh()) window.braidwoodQuietRefresh.preserveScroll(()=>renderCalendar());
   }
   document.addEventListener('visibilitychange', refreshToday);
   setInterval(refreshToday, 60000);
   // Keep the open calendar current when supervisors record/call off OT.
-  setInterval(() => { if (!calendarPanel.hidden && document.visibilityState === 'visible' && !otLoading) loadCalendarOT(); }, 60000);
-  setInterval(() => { if (!statsPanel.hidden && document.visibilityState === 'visible' && !historyLoading) loadOTHistory(); }, 60000);
+  setInterval(() => { if (!calendarPanel.hidden && document.visibilityState === 'visible' && !otLoading) loadCalendarOT(true); }, 60000);
+  setInterval(() => { if (!statsPanel.hidden && document.visibilityState === 'visible' && !historyLoading) loadOTHistory(true); }, 60000);
   setInterval(() => {
     if(!calendarPanel.hidden && document.visibilityState==='visible' && !trainingEditDialog.open && !detail.open)
-      loadTrainingCalendar().catch(()=>{});
+      loadTrainingCalendar(true).catch(()=>{});
   },60000);
 })();
 // Bereavement feature: October 2026
