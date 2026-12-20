@@ -114,7 +114,7 @@
   if(typeof loadAll==='function'){
     const previousLoad=loadAll;
     loadAll=async function(){
-      if(!rosterRequest&&!reorderBusy&&!drag)setFreshness('loading');
+      if(!rosterRequest&&!reorderBusy&&!drag&&!(arguments[0]===true&&!window.braidwoodQuietRefresh.canRefresh()))setFreshness('loading');
       return await previousLoad.apply(this,arguments);
     };
   }
