@@ -82,7 +82,7 @@
         });
         snapshot=signature;
       }
-      status.textContent=data.year===2026?'Tracking started December 19, 2026.':'';
+      status.textContent=data.year===2026?'Includes confirmed call-offs from available history.':'';
     }catch(error){
       if(nonce!==sequence)return;
       if(!adapter.isAdmin()||adapter.token()!==token||error.status===401||error.status===403){clear();return}
