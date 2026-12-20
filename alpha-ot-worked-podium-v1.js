@@ -37,7 +37,7 @@
     {number:3,place:'bronze',medal:'🥉',medalName:'Bronze medal',ordinal:'3RD'}
   ];
   let requestSequence=0;
-  let snapshot=null;
+  let snapshot=null,lastSignature=null,lastToken=null,loading=false;
 
   function slot(position,officer){
     const count=officer?Number(officer.worked)||0:0;
@@ -87,33 +87,39 @@
     }
   }
 
-  async function load(){
-    const request=++requestSequence;
+  async function load(background=false){
+    const token=typeof session==='undefined'?null:session?.access_token||null;
+    if(lastToken!==token){lastToken=token;requestSequence++;loading=false;snapshot=null;lastSignature=null;hidePrivate()}
+    if(loading||(background&&!window.braidwoodQuietRefresh.canRefresh()))return;
+    const request=++requestSequence;loading=true;
     try{
       const data=await api('/rest/v1/rpc/alpha_ot_worked_overview',{
         method:'POST',body:'{}'
       });
-      if(request!==requestSequence)return;
+      if(request!==requestSequence||token!==(typeof session==='undefined'?null:session?.access_token||null))return;
       if(!data||typeof data.year!=='number'||!Array.isArray(data.leaderboard)){
         throw Error('Unexpected OT statistics response');
       }
-      render(data);
+      if(background&&!window.braidwoodQuietRefresh.canRefresh())return;
+      const signature=JSON.stringify(data)+'|'+(typeof role==='undefined'?'viewer':role);
+      if(signature!==lastSignature){window.braidwoodQuietRefresh.preserveScroll(()=>render(data));lastSignature=signature}
     }catch(error){
       if(request!==requestSequence)return;
       if(!snapshot){
         podium.innerHTML='<p class="otworked-error">Unable to load OT rankings. Tap Refresh to retry.</p>';
       }
+      if(error.status===401||error.status===403){hidePrivate();snapshot=null;lastSignature=null}
       console.error('OT YTD statistics:',error);
-    }
+    }finally{if(request===requestSequence)loading=false}
   }
 
   document.getElementById('alphaStatsTab')?.addEventListener('click',()=>void load());
   document.getElementById('alphaStatsRefresh')?.addEventListener('click',()=>void load());
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&!panel.hidden)void load();
+    if(!document.hidden&&!panel.hidden)void load(true);
   });
   window.alphaOTWorkedUpdateAccess=()=>{
-    if(typeof role==='undefined'||role!=='admin')hidePrivate();
+    if(typeof role==='undefined'||role!=='admin'){hidePrivate();lastSignature=null;requestSequence++;loading=false;snapshot=null}
     if(!panel.hidden)void load();
   };
   const authMode=document.getElementById('topMode');
@@ -122,6 +128,6 @@
       .observe(authMode,{childList:true,subtree:true,characterData:true});
   }
   setInterval(()=>{
-    if(!panel.hidden&&document.visibilityState==='visible')void load();
-  },30000);
+    if(!panel.hidden&&document.visibilityState==='visible')void load(true);
+  },60000);
 })();
