@@ -109,7 +109,7 @@ button:hover,.buttonlink:hover{background:#2a526c}.mutedbtn{background:transpare
 <div id="editPanel" hidden><div class="editTitle">Update Haberkorn's status</div><label for="newStatus">Action / Status</label><select id="newStatus"><option>Active</option><option>Off Shift</option><option>OJT</option><option>Called Off</option></select><div id="callOffDateField" hidden><label for="callOffDate">Date</label><input type="date" id="callOffDate"></div><div class="editActions"><button type="button" onclick="saveStatus()" id="saveStatusButton">Save Status</button></div><p>For now, this page supports status changes only. OT assignments and Power-specific rotation rules remain in the existing system until defined. Changing OJT back to Active uses the existing Initial reentry rule.</p></div>
 </article>
 </div>
-<p id="message" role="status" aria-live="polite"></p>
+<div id="powerOTStats"></div><p id="message" role="status" aria-live="polite"></p>
 <div class="pending"><strong>Power-specific rules aren't configured yet.</strong> Haberkorn remains attached to his existing Alpha-backed rotation and history. No new Power database, duplicate officer or independent OT rules have been created.</div>
 <div class="linkbox">Need the current full OT or calendar tools? <a href="../../">Open the existing Alpha OT website</a>. Both views use the same underlying data.</div>
 </main><div class="footer">Braidwood Security Overtime · Power Crew Preview</div></div>
@@ -270,5 +270,6 @@ setInterval(()=>{if(!document.hidden&&!busy&&!$('signInModal').hidden)return;
 refreshRole();refresh();
 window.openSignIn=openSignIn;window.closeSignIn=closeSignIn;window.signOut=signOut;
 window.refresh=refresh;window.saveStatus=saveStatus;
+window.braidwoodPowerCallOffAdapter={isAdmin:()=>role==='admin',token:()=>session()?.access_token,fetch:()=>api('/rest/v1/rpc/braidwood_called_off_overview','POST',{p_crew:'Power'},true)};
 })();
-</script></body></html>
+</script><script src="../../braidwood-called-off-stats-v1.js?v=20261219-annual-v1" data-crew="Power"></script></body></html>
