@@ -170,15 +170,17 @@
   }
   async function load(force){
     if(busy)return;
-    if(!force&&(panel.querySelector('.ieas-entry:not([hidden]),.ieas-move-entry:not([hidden])')||dialog.open))return;
+    if(!force&&!window.braidwoodQuietRefresh.canRefresh())return;
     busy=true;
     try{
       // This is the same existing availability/vacation return refresh used by OT List.
-      if(typeof loadAll==='function')await loadAll();
+      if(typeof loadAll==='function')await loadAll(true);
       const data=await api('/rest/v1/rpc/ieas_list_summary_for_block',{method:'POST',auth:false,body:JSON.stringify({p_target_date:getOTTargetDate()})});
       if(!Array.isArray(data))throw Error('Invalid IE/AS list response');
+      if(!force&&!window.braidwoodQuietRefresh.canRefresh())return;
+      const changed=JSON.stringify(data)!==JSON.stringify(roster)||lastRole!==(typeof role==='undefined'?'viewer':role);
       roster=data;
-      render();
+      if(force||changed)window.braidwoodQuietRefresh.preserveScroll(()=>render());
     }catch(error){notify('Unable to load IE/AS list: '+error.message)}
     finally{busy=false}
   }
@@ -340,12 +342,12 @@
   panel.addEventListener('click',onClick);
   dialog.addEventListener('click',onClick);
   window.alphaIEASLoad=()=>load(true);
-  window.alphaIEASRefreshAccess=()=>{if(!panel.hidden&&roster.length)render()};
+  window.alphaIEASRefreshAccess=()=>{if(!panel.hidden&&roster.length&&lastRole!==(typeof role==='undefined'?'viewer':role))window.braidwoodQuietRefresh.preserveScroll(()=>render())};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!panel.hidden)load(false)});
   setInterval(()=>{
     if(!panel.hidden&&document.visibilityState==='visible'){
-      if(lastRole!==(typeof role==='undefined'?'viewer':role)&&roster.length)render();
+      if(lastRole!==(typeof role==='undefined'?'viewer':role)&&roster.length)window.braidwoodQuietRefresh.preserveScroll(()=>render());
       load(false);
     }
-  },30000);
+  },60000);
 })();
