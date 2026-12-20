@@ -106,7 +106,7 @@ button:hover,.buttonlink:hover{background:#2a526c}.mutedbtn{background:transpare
 <div class="cardHeader"><div class="cardTitle"><h3 id="officerName">Haberkorn</h3><p>Existing Power Crew officer · shared live record</p></div><span class="status" id="officerStatus">—</span></div>
 <div class="detail"><div><div class="miniLabel">Call Number</div><div class="bigValue" id="callNumber">—</div></div><div><div class="miniLabel">Recent Rotation Activity</div><div class="bigValue" id="latestEvent">—</div></div></div>
 <div class="recent"><h4>Recent activity</h4><ul id="recentList"></ul></div>
-<div id="editPanel" hidden><div class="editTitle">Update Haberkorn's status</div><label for="newStatus">Action / Status</label><select id="newStatus"><option>Active</option><option>Off Shift</option><option>OJT</option><option>Called Off</option></select><div id="callOffDateField" hidden><label for="callOffDate">Date</label><input type="date" id="callOffDate"></div><div class="editActions"><button type="button" onclick="saveStatus()" id="saveStatusButton">Save Status</button></div><p>For now, this page supports status changes only. OT assignments and Power-specific rotation rules remain in the existing system until defined. Changing OJT back to Active uses the existing Initial reentry rule.</p></div>
+<div id="editPanel" hidden><div class="editTitle">Update Haberkorn's status</div><label for="newStatus">Action / Status</label><select id="newStatus"><option>Active</option><option>Off Shift</option><option>OJT</option><option>Called Off</option></select><div id="callOffDateField" hidden><label for="callOffDate">Date</label><input type="date" id="callOffDate"></div><div class="editActions"><button type="button" onclick="saveStatus()" id="saveStatusButton">Save Status</button><button type="button" class="mutedbtn" id="cancelStatusButton">Cancel</button></div><p>For now, this page supports status changes only. OT assignments and Power-specific rotation rules remain in the existing system until defined. Changing OJT back to Active uses the existing Initial reentry rule.</p></div>
 </article>
 </div>
 <div id="powerOTStats"></div><p id="message" role="status" aria-live="polite"></p>
@@ -118,7 +118,7 @@ button:hover,.buttonlink:hover{background:#2a526c}.mutedbtn{background:transpare
 <form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><div id="authError" role="alert"></div><div class="modalActions"><button type="button" class="mutedbtn" onclick="closeSignIn()">Cancel</button><button type="submit" id="loginButton">Sign In</button></div></form>
 <p>Forgot your password? Use <a href="../../account.html">Account Recovery</a> to reset it.</p>
 </div></div>
-<script>
+<script src="../../braidwood-quiet-refresh-v1.js?v=20261219-quiet-v1"></script><script>
 (function(){
 'use strict';
 const API="https://hvihhsrhoqbbhkobayhx.supabase.co";
@@ -127,7 +127,7 @@ const OFFICER_ID='a61d8975-b7fc-4e3d-9cbd-5cd42afa7ecd';
 const SESSION_KEY='alpha_session';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s);
-let officer=null,role='viewer',busy=false,refreshAgain=false,requestController=null;
+let officer=null,role='viewer',busy=false,refreshAgain=false,requestController=null,formDirty=false,verifiedRoleToken=null,roleCheck=null,roleCheckToken=null,lastRenderedDay='';
 function session(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}}
 function inform(msg){$('message').textContent=msg||''}
 function displayDate(iso){
@@ -145,11 +145,12 @@ async function api(path,method='GET',body=null,authenticated=false,signal=null){
  let data;
  const raw=await response.text();
  try{data=raw?JSON.parse(raw):null}catch{data=raw}
- if(!response.ok)throw Error(data?.msg||data?.message||data?.error_description||data?.hint||('HTTP '+response.status));
+ if(!response.ok)throw Object.assign(Error(data?.msg||data?.message||data?.error_description||data?.hint||('HTTP '+response.status)),{status:response.status});
  return data;
 }
-async function refresh(){
- if(busy){refreshAgain=true;return}
+async function refresh(background=false){
+ if(background&&(formDirty||!window.braidwoodQuietRefresh.canRefresh()))return;
+ if(busy){if(!background)refreshAgain=true;return}
  busy=true;
  const prior=officer;
  if(!prior){$('loading').hidden=false;$('loading').dataset.error='false';$('loading').textContent='Loading Haberkorn’s live record…'}
@@ -160,7 +161,11 @@ async function refresh(){
    if(!Array.isArray(data))throw Error('Invalid officer list response');
    const found=data.filter(x=>x.id===OFFICER_ID&&x.crew==='Power');
    if(found.length!==1)throw Error('Haberkorn was not found in the original Power record');
-   officer=found[0];render();$('loading').hidden=true;inform('');
+   if(background&&(formDirty||!window.braidwoodQuietRefresh.canRefresh()))return;
+   const changed=!prior||JSON.stringify(found[0])!==JSON.stringify(prior)||centralToday()!==lastRenderedDay;
+   officer=found[0];lastRenderedDay=centralToday();
+   if(!background||changed)window.braidwoodQuietRefresh.preserveScroll(()=>render());
+   $('loading').hidden=true;if(!background)inform('');
  }catch(error){
    const description=error?.name==='AbortError'?'The request timed out':esc(error?.message||error);
    $('loading').dataset.error='true';
@@ -202,28 +207,40 @@ function render(){
  }
  const editing=role==='admin'||role==='editor';
  $('editPanel').hidden=!editing;
- if(officer.today_unavailable_reason==='Called Off Today')$('newStatus').value='Called Off';
- else if(['Active','Off Shift','OJT'].includes(st))$('newStatus').value=st;
- else {$('newStatus').selectedIndex=-1}
- syncCallOffDate();
+ if(!editing)formDirty=false;
+ if(!formDirty){
+   if(officer.today_unavailable_reason==='Called Off Today')$('newStatus').value='Called Off';
+   else if(['Active','Off Shift','OJT'].includes(st))$('newStatus').value=st;
+   else {$('newStatus').selectedIndex=-1}
+   syncCallOffDate();
+ }
 }
 async function refreshRole(){
- const stored=session();
- role='viewer';
- if(stored?.access_token&&stored?.user?.id){
-  try{
-    const list=await api('/rest/v1/profiles?select=role&id=eq.'+encodeURIComponent(stored.user.id),'GET',null,true);
-    const possible=list?.[0]?.role;
-    if(possible==='admin'||possible==='editor')role=possible;
-  }catch(error){
-    // An expired session must not allow edits. Avoid clearing another crew's
-    // local session just because this independent preview had a network error.
-  }
+ const stored=session(),token=stored?.access_token;
+ function updateRole(next){
+   const changed=role!==next;role=next;
+   const label=role==='admin'?'Admin':role==='editor'?'Editor':'View only';
+   if($('roleLabel').textContent!==label)$('roleLabel').textContent=label;
+   $('signInButton').hidden=role==='admin'||role==='editor';
+   $('signOutButton').hidden=!session()?.access_token;
+   if(changed||!officer)render();
  }
- $('roleLabel').textContent=role==='admin'?'Admin':role==='editor'?'Editor':'View only';
- $('signInButton').hidden=role==='admin'||role==='editor';
- $('signOutButton').hidden=!stored?.access_token;
- render();
+ if(!token||!stored?.user?.id){verifiedRoleToken=null;formDirty=false;updateRole('viewer');if(officer)render();return}
+ if(token!==verifiedRoleToken&&role!=='viewer'){formDirty=false;updateRole('viewer')}
+ if(roleCheck&&roleCheckToken===token)return roleCheck;
+ const request=(async()=>{
+   try{
+     const list=await api('/rest/v1/profiles?select=role&id=eq.'+encodeURIComponent(stored.user.id),'GET',null,true);
+     if(session()?.access_token!==token)return;
+     verifiedRoleToken=token;const possible=list?.[0]?.role;
+     updateRole(possible==='admin'||possible==='editor'?possible:'viewer');
+   }catch(error){
+     if(session()?.access_token!==token)return;
+     if(error.status===401||error.status===403||verifiedRoleToken!==token){verifiedRoleToken=null;formDirty=false;updateRole('viewer')}
+   }
+ })();
+ roleCheck=request;roleCheckToken=token;
+ try{await request}finally{if(roleCheck===request){roleCheck=null;roleCheckToken=null}}
 }
 function openSignIn(){$('authError').textContent='';$('signInModal').hidden=false;$('email').focus()}
 function closeSignIn(){$('signInModal').hidden=true;$('password').value=''}
@@ -243,33 +260,35 @@ async function logIn(e){
 }
 function signOut(){
  localStorage.removeItem(SESSION_KEY);
- role='viewer';refreshRole();inform('Signed out. This also clears the shared crew sign-in on this browser.');
+ formDirty=false;refreshRole();inform('Signed out. This also clears the shared crew sign-in on this browser.');
 }
 async function saveStatus(){
  if(!(role==='admin'||role==='editor')||!officer)return inform('Admin or Editor sign-in required.');
  const newStatus=$('newStatus').value;
  if(!['Active','Off Shift','OJT','Called Off'].includes(newStatus))return inform('Select Active, Off Shift, OJT, or Called Off.');
  if(newStatus==='Called Off'&&!$('callOffDate').value)return inform('Select the call-off date.');
- if(newStatus===officer.status)return inform('The officer is already marked '+newStatus+'.');
+ if(newStatus===officer.status){formDirty=false;render();return inform('The officer is already marked '+newStatus+'.')}
  const btn=$('saveStatusButton');btn.disabled=true;inform('Saving live status…');
  try{
    const previous=officer.status;
    await api('/rest/v1/rpc/alpha_apply_action_auth','POST',{
      p_officer_id:OFFICER_ID,p_action:newStatus,p_event_date:newStatus==='Called Off'?$('callOffDate').value:null,p_vacation_return_date:null
    },true);
+   formDirty=false;await refresh();
    inform('Status saved to the shared live record.');
-   await refresh();
  }catch(error){inform('Unable to save: '+esc(error?.message||error))}
  finally{btn.disabled=false}
 }
-$('newStatus').addEventListener('change',syncCallOffDate);
+$('newStatus').addEventListener('change',()=>{formDirty=true;syncCallOffDate()});
+$('callOffDate').addEventListener('input',()=>{formDirty=true});
+$('cancelStatusButton').addEventListener('click',()=>{formDirty=false;render();inform('')});
 $('loginForm').addEventListener('submit',logIn);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshRole();refresh()}});
-setInterval(()=>{if(!document.hidden&&!busy&&!$('signInModal').hidden)return;
- if(!document.hidden&&!busy&&!$('editPanel').contains(document.activeElement))refresh()},45000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshRole();refresh(true)}});
+window.addEventListener('storage',e=>{if(e.key===SESSION_KEY)refreshRole()});
+setInterval(()=>{if(!document.hidden){refreshRole();refresh(true)}},60000);
 refreshRole();refresh();
 window.openSignIn=openSignIn;window.closeSignIn=closeSignIn;window.signOut=signOut;
 window.refresh=refresh;window.saveStatus=saveStatus;
 window.braidwoodPowerCallOffAdapter={isAdmin:()=>role==='admin',token:()=>session()?.access_token,fetch:()=>api('/rest/v1/rpc/braidwood_called_off_overview','POST',{p_crew:'Power'},true)};
 })();
-</script><script src="../../braidwood-called-off-stats-v1.js?v=20261219-annual-v1" data-crew="Power"></script></body></html>
+</script><script src="../../braidwood-called-off-stats-v1.js?v=20261219-quiet-v1" data-crew="Power"></script></body></html>
