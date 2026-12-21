@@ -23,6 +23,7 @@ style.textContent=`
 #dayTradeDialog .trade-footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:12px 0}
 #dayTradeDialog .trade-error{color:var(--red);min-height:20px;font-size:13px}
 .day-trade-tag{background:#184b5d!important;color:#e5f8ff!important;border-color:#388da3!important}
+.day-trade-blocked-tag{background:#533827!important;color:#fff1d8!important;border-color:#b58048!important}
 .day-trade-note{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.4}
 @media(max-width:460px){#dayTradeDialog .trade-grid{grid-template-columns:1fr}}
 `;
@@ -84,12 +85,25 @@ const priorRender=render;
 render=function(){
  priorRender();
  for(const o of officers){
-  if(!o.day_trade_id)continue;
+  const blockedDates=Array.isArray(o.day_trade_blocked_dates)?o.day_trade_blocked_dates:[];
+  const blockedHome=!o.day_trade_guest&&(blockedDates.length>0||o.day_trade_home_placeholder);
+  if(!o.day_trade_id&&!blockedHome)continue;
   const card=byId('c-'+o.id);if(!card)continue;
   const row=card.querySelector('.nameRow');if(row){
-   const badge=document.createElement('span');badge.className='badge day-trade-tag';badge.textContent=o.day_trade_guest?'Day Trade · '+title(o.day_trade_home_crew):'Traded workday';row.append(badge);
+   const badge=document.createElement('span');
+   badge.className='badge '+(blockedHome&&o.day_trade_unavailable?'day-trade-blocked-tag':'day-trade-tag');
+   badge.textContent=blockedHome?(o.day_trade_unavailable?'Ineligible Due to Day Trade':'Day Trade · Partial availability'):(o.day_trade_guest?'Day Trade · '+title(o.day_trade_home_crew):'Traded workday');
+   row.append(badge);
    const note=document.createElement('div');note.className='day-trade-note';
-   note.textContent=o.day_trade_ot_date<today()?'Traded-away date passed · not eligible for OT':o.day_trade_assignment_unavailable?'Unavailable for OT on '+fmt(o.day_trade_ot_date):o.day_trade_unavailable?'OT only '+fmt(o.day_trade_ot_date)+' · outside the current fill block':'OT eligible only '+fmt(o.day_trade_ot_date);
+   if(blockedHome){
+    const parts=[];
+    if(o.day_trade_home_placeholder)parts.push('Working '+title(partner)+' today; retains home rotation position');
+    if(blockedDates.length)parts.push('Already working '+blockedDates.map(fmt).join(' & '));
+    if(!o.day_trade_unavailable)parts.push('Eligible on the remaining untraded workday(s)');
+    note.textContent=parts.join(' · ');
+   }else{
+    note.textContent=o.day_trade_ot_date<today()?'Traded-away date passed · not eligible for OT':o.day_trade_assignment_unavailable?'Unavailable for OT on '+fmt(o.day_trade_ot_date):o.day_trade_unavailable?'OT only '+fmt(o.day_trade_ot_date)+' · outside the current fill block':'OT eligible only '+fmt(o.day_trade_ot_date);
+   }
    row.after(note);
   }
   if(!o.day_trade_guest)continue;
@@ -114,8 +128,12 @@ chg=function(id){priorChange(id);const o=officers.find(x=>x.id===id),a=byId('a-'
 const priorApply=apply;
 apply=async function(id){
  const o=officers.find(x=>x.id===id);
- if(!o?.day_trade_guest)return priorApply(id);
  const a=byId('a-'+id)?.value,d=byId('d-'+id)?.value;
+ if(!o?.day_trade_guest){
+  if(['Volunteer OT','Required OT','Training'].includes(a)&&(o?.day_trade_blocked_dates||[]).includes(d))return toast('Ineligible due to day trade · already working '+fmt(d));
+  if(['Volunteer OT','Required OT'].includes(a)&&o?.day_trade_home_placeholder)return toast('Assign overtime for the traded-away day from the visiting crew.');
+  return priorApply(id);
+ }
  if(!['admin','editor'].includes(role)||!['Volunteer OT','Required OT','Called Off'].includes(a)||d!==o.day_trade_ot_date)return toast('Only the date traded away can be assigned');
  if(a!=='Called Off'&&o.day_trade_assignment_unavailable)return toast('Not eligible for this OT date');
  if(a==='Called Off'&&!confirm('Record a call-off for '+o.name+' on '+fmt(d)+'? This will be recorded against '+title(o.day_trade_home_crew)+' Crew.'))return;
@@ -133,10 +151,13 @@ function updateBulk(){
  const dlg=byId('alphaBulkDialog');if(!dlg?.open)return;
  const date=byId('alphaBulkDate')?.value,action=byId('alphaBulkType')?.value;
  for(const box of dlg.querySelectorAll('input[data-bulk-id]')){
-  const o=officers.find(x=>x.id===box.dataset.bulkId);if(!o?.day_trade_id)continue;
-  const label=box.closest('label'),name=label?.querySelector('span');
-  if(name)name.textContent=o.name+' · Day Trade ('+fmt(o.day_trade_ot_date)+')';
-  box.disabled=(o.day_trade_guest&&action==='Training')||(['Volunteer OT','Required OT'].includes(action)&&(date!==o.day_trade_ot_date||o.day_trade_assignment_unavailable));
+  const o=officers.find(x=>x.id===box.dataset.bulkId);if(!o)continue;
+  const label=box.closest('label'),name=label?.querySelector('span'),rank=label?.querySelector('small');
+  if(rank&&byId('c-'+o.id)?.querySelector('.num'))rank.textContent=byId('c-'+o.id).querySelector('.num').textContent.trim();
+  const blockedDates=Array.isArray(o.day_trade_blocked_dates)?o.day_trade_blocked_dates:[];
+  if(!o.day_trade_id&&!blockedDates.length&&!o.day_trade_home_placeholder)continue;
+  if(name)name.textContent=o.name+(o.day_trade_guest||o.day_trade_id?' · Day Trade ('+fmt(o.day_trade_ot_date)+')':o.day_trade_unavailable?' · Ineligible due to day trade':' · Day Trade');
+  box.disabled=(o.day_trade_guest&&action==='Training')||(['Volunteer OT','Required OT','Training'].includes(action)&&blockedDates.includes(date))||(['Volunteer OT','Required OT'].includes(action)&&(o.day_trade_home_placeholder||(o.day_trade_id&&(date!==o.day_trade_ot_date||o.day_trade_assignment_unavailable))));
   if(box.disabled&&box.checked){box.checked=false;box.dispatchEvent(new Event('change',{bubbles:true}));}
  }
 }
