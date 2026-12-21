@@ -69,7 +69,7 @@
     const day=centralDate();
     const counts=Object.fromEntries(Object.keys(totals).map(x=>[x,0]));
     for(const officer of officers){
-      if(officer.archived)continue; // Keep the existing crew roster's headcount scope.
+      if(officer.archived||officer.day_trade_home_placeholder)continue; // Do not double-count a visiting officer across crews.
       const category=dailyCategory(officer,day);
       if(Object.prototype.hasOwnProperty.call(counts,category))counts[category]++;
     }
