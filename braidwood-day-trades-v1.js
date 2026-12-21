@@ -89,7 +89,7 @@ render=function(){
   const row=card.querySelector('.nameRow');if(row){
    const badge=document.createElement('span');badge.className='badge day-trade-tag';badge.textContent=o.day_trade_guest?'Day Trade · '+title(o.day_trade_home_crew):'Traded workday';row.append(badge);
    const note=document.createElement('div');note.className='day-trade-note';
-   note.textContent=o.day_trade_ot_date<today()?'Traded-away date passed · not eligible for OT':o.day_trade_unavailable?'OT unavailable for this selection · traded-away date '+fmt(o.day_trade_ot_date):'OT eligible only '+fmt(o.day_trade_ot_date);
+   note.textContent=o.day_trade_ot_date<today()?'Traded-away date passed · not eligible for OT':o.day_trade_assignment_unavailable?'Unavailable for OT on '+fmt(o.day_trade_ot_date):o.day_trade_unavailable?'OT only '+fmt(o.day_trade_ot_date)+' · outside the current fill block':'OT eligible only '+fmt(o.day_trade_ot_date);
    row.after(note);
   }
   if(!o.day_trade_guest)continue;
@@ -97,7 +97,7 @@ render=function(){
   const select=byId('a-'+o.id);
   if(select){
    select.replaceChildren(...['Volunteer OT','Required OT','Called Off'].map(x=>new Option(x,x)));
-   if(o.day_trade_unavailable){select.options[0].disabled=true;select.options[1].disabled=true;select.value='Called Off';}
+   if(o.day_trade_assignment_unavailable){select.options[0].disabled=true;select.options[1].disabled=true;select.value='Called Off';}
    if(o.day_trade_ot_date<today()){
     card.querySelector('.actions')?.remove();card.querySelector('.editor')?.remove();
    }
@@ -117,7 +117,7 @@ apply=async function(id){
  if(!o?.day_trade_guest)return priorApply(id);
  const a=byId('a-'+id)?.value,d=byId('d-'+id)?.value;
  if(!['admin','editor'].includes(role)||!['Volunteer OT','Required OT','Called Off'].includes(a)||d!==o.day_trade_ot_date)return toast('Only the date traded away can be assigned');
- if(a!=='Called Off'&&o.day_trade_unavailable)return toast('Not eligible for this OT date');
+ if(a!=='Called Off'&&o.day_trade_assignment_unavailable)return toast('Not eligible for this OT date');
  if(a==='Called Off'&&!confirm('Record a call-off for '+o.name+' on '+fmt(d)+'? This will be recorded against '+title(o.day_trade_home_crew)+' Crew.'))return;
  try{await rpc('braidwood_day_trade_action',{p_display_crew:OT_CREW,p_officer_id:id,p_action:a,p_event_date:d});await loadAll();toast(a+' saved · '+title(o.day_trade_home_crew)+' Crew');}catch(e){toast(e.message);}
 };
@@ -136,7 +136,7 @@ function updateBulk(){
   const o=officers.find(x=>x.id===box.dataset.bulkId);if(!o?.day_trade_id)continue;
   const label=box.closest('label'),name=label?.querySelector('span');
   if(name)name.textContent=o.name+' · Day Trade ('+fmt(o.day_trade_ot_date)+')';
-  box.disabled=(o.day_trade_guest&&action==='Training')||(['Volunteer OT','Required OT'].includes(action)&&(date!==o.day_trade_ot_date||o.day_trade_unavailable));
+  box.disabled=(o.day_trade_guest&&action==='Training')||(['Volunteer OT','Required OT'].includes(action)&&(date!==o.day_trade_ot_date||o.day_trade_assignment_unavailable));
   if(box.disabled&&box.checked){box.checked=false;box.dispatchEvent(new Event('change',{bubbles:true}));}
  }
 }
