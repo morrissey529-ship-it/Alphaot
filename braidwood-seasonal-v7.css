@@ -1,0 +1,360 @@
+/* Seasonal presentation only. No changes to OT, permissions, records, status colors or navigation. */
+#bwSeasonBanner[hidden],#bwSeasonParticles[hidden]{display:none!important}
+#bwSeasonBanner{
+  --bw-festive:#f0ce82;
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;
+  width:100%;margin:8px 0 10px;padding:11px 14px;
+  border:1px solid #486a82;border-radius:10px;
+  background:linear-gradient(112deg,#0c1f30,#162f43 55%,#0b1e2d);
+  color:#eaf4fc;text-align:center;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  box-shadow:inset 0 1px 0 #f1f8ff12;
+}
+#bwSeasonBanner .bw-season-message{position:relative;z-index:1;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:.01em}
+#bwSeasonBanner .bw-season-icon{margin-right:6px;display:inline-block}
+#bwSeasonBanner .bw-season-message strong{color:var(--bw-festive);font-weight:800}
+#bwSeasonBanner .bw-countdown{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:5px;min-width:0;position:relative;z-index:1}
+#bwSeasonBanner .bw-countdown[hidden]{display:none!important}
+#bwSeasonBanner .bw-count-unit{display:grid;grid-template-rows:auto auto;place-items:center;min-width:35px;padding:6px 5px 4px;border:1px solid #6c6d63;border-radius:7px;background:#0a1a28;color:#f6db94;font-variant-numeric:tabular-nums}
+#bwSeasonBanner .bw-count-unit b{display:block;font-size:clamp(18px,3.8vw,24px);font-weight:790;line-height:1.05;min-width:2ch;text-align:center}
+#bwSeasonBanner .bw-count-unit:last-child b{min-width:3ch;color:#fff0b9}
+#bwSeasonBanner .bw-count-unit small{display:block;margin-top:3px;color:#b1c5d3;font-size:9px;font-weight:650;line-height:1.1;text-transform:uppercase;letter-spacing:.03em}
+#bwSeasonBanner .bw-count-colon{color:#bfc5b8;font-weight:700;font-size:18px;align-self:flex-start;padding-top:5px}
+#bwSeasonBanner .bw-central-note{color:#9fb9ca;font-size:10px;white-space:nowrap}
+#bwSeasonBanner .bw-central-note[hidden]{display:none!important}
+#bwSeasonBanner .bw-season-ornaments{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bwSeasonBanner .bw-season-ornaments span{position:absolute;left:var(--bw-x);top:var(--bw-y);font-size:var(--bw-size,15px);color:var(--bw-color,#f6d68b);opacity:.47;line-height:1;text-shadow:0 0 7px currentColor}
+
+/* One sparse strand around the viewport, never on individual cards. */
+@media screen {
+ html[data-bw-season="christmas"]::after{
+  content:"";display:block;position:fixed;
+  top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);
+  left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);
+  pointer-events:none;z-index:1000;
+  background-image:
+    radial-gradient(circle at 12px 4px,#fff3e8 0 1px,#ff414b 1.3px 2.7px,rgba(255,65,75,.53) 2.8px,transparent 4px),
+    radial-gradient(circle at 36px 4px,#fff8d9 0 1px,#ffcf3c 1.3px 2.7px,rgba(255,207,60,.45) 2.8px,transparent 4px),
+    radial-gradient(circle at 60px 4px,#e5fff2 0 1px,#2cff85 1.3px 2.7px,rgba(44,255,133,.56) 2.8px,transparent 4px),
+    radial-gradient(circle at 84px 4px,#e1f5ff 0 1px,#40aaff 1.3px 2.7px,rgba(64,170,255,.48) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 12px,#fff3e8 0 1px,#ff414b 1.3px 2.7px,rgba(255,65,75,.53) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 36px,#fff8d9 0 1px,#ffcf3c 1.3px 2.7px,rgba(255,207,60,.45) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 60px,#e5fff2 0 1px,#2cff85 1.3px 2.7px,rgba(44,255,133,.56) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 84px,#e1f5ff 0 1px,#40aaff 1.3px 2.7px,rgba(64,170,255,.48) 2.8px,transparent 4px),
+    radial-gradient(circle at 12px 4px,#fff3e8 0 1px,#ff414b 1.3px 2.7px,rgba(255,65,75,.53) 2.8px,transparent 4px),
+    radial-gradient(circle at 36px 4px,#fff8d9 0 1px,#ffcf3c 1.3px 2.7px,rgba(255,207,60,.45) 2.8px,transparent 4px),
+    radial-gradient(circle at 60px 4px,#e5fff2 0 1px,#2cff85 1.3px 2.7px,rgba(44,255,133,.56) 2.8px,transparent 4px),
+    radial-gradient(circle at 84px 4px,#e1f5ff 0 1px,#40aaff 1.3px 2.7px,rgba(64,170,255,.48) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 12px,#fff3e8 0 1px,#ff414b 1.3px 2.7px,rgba(255,65,75,.53) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 36px,#fff8d9 0 1px,#ffcf3c 1.3px 2.7px,rgba(255,207,60,.45) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 60px,#e5fff2 0 1px,#2cff85 1.3px 2.7px,rgba(44,255,133,.56) 2.8px,transparent 4px),
+    radial-gradient(circle at 4px 84px,#e1f5ff 0 1px,#40aaff 1.3px 2.7px,rgba(64,170,255,.48) 2.8px,transparent 4px);
+  background-size:96px 8px,96px 8px,96px 8px,96px 8px,8px 96px,8px 96px,8px 96px,8px 96px,96px 8px,96px 8px,96px 8px,96px 8px,8px 96px,8px 96px,8px 96px,8px 96px;
+  background-position:left var(--bw-light-step,0px) top 0,left var(--bw-light-step,0px) top 0,left var(--bw-light-step,0px) top 0,left var(--bw-light-step,0px) top 0,right 0 top var(--bw-light-step,0px),right 0 top var(--bw-light-step,0px),right 0 top var(--bw-light-step,0px),right 0 top var(--bw-light-step,0px),left calc(0px - var(--bw-light-step,0px)) bottom 0,left calc(0px - var(--bw-light-step,0px)) bottom 0,left calc(0px - var(--bw-light-step,0px)) bottom 0,left calc(0px - var(--bw-light-step,0px)) bottom 0,left 0 top calc(0px - var(--bw-light-step,0px)),left 0 top calc(0px - var(--bw-light-step,0px)),left 0 top calc(0px - var(--bw-light-step,0px)),left 0 top calc(0px - var(--bw-light-step,0px));
+  background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,repeat-y,repeat-y,repeat-y,repeat-y,repeat-x,repeat-x,repeat-x,repeat-x,repeat-y,repeat-y,repeat-y,repeat-y;
+  animation:bw-screen-light-chase 4s steps(1,end) infinite;
+ }
+ @keyframes bw-screen-light-chase{
+  0%,100%{--bw-light-step:0px}
+  25%{--bw-light-step:24px}
+  50%{--bw-light-step:48px}
+  75%{--bw-light-step:72px}
+ }
+ @media(prefers-reduced-motion:reduce){html[data-bw-season="christmas"]::after{animation:none}}
+}
+
+/* Music is deliberately opt-in. Use a compact control in the existing seasonal banner. */
+#bwSeasonBanner .bw-season-music{
+ position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;
+ gap:5px;flex:0 0 auto;min-width:0;min-height:30px;margin:0;padding:5px 9px;
+ border:1px solid #63849a;border-radius:7px;background:#11283a;color:#d7e8f4;
+ font:650 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ cursor:pointer;box-shadow:none;text-decoration:none;text-transform:none;letter-spacing:0;
+}
+#bwSeasonBanner .bw-season-music[aria-pressed="true"]{border-color:#ebd48f;color:#ffebad;background:#263746}
+#bwSeasonBanner .bw-season-music:focus-visible{outline:2px solid #a6ddff;outline-offset:2px}
+#bwSeasonBanner .bw-season-music svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+#bwSeasonBanner .bw-season-music[hidden]{display:none!important}
+
+/* Other holidays use small, non-intrusive name accents, not skill/status badges. */
+body[data-bw-season="newyear"]{--bw-name-icon:"✦";--bw-name-color:#f2cb78}
+body[data-bw-season="valentine"]{--bw-name-icon:"♥";--bw-name-color:#e9a3b4}
+body[data-bw-season="stpatrick"]{--bw-name-icon:"☘";--bw-name-color:#82c9a4}
+body[data-bw-season="independence"]{--bw-name-icon:"★";--bw-name-color:#ecb2af}
+body[data-bw-season="halloween"]{--bw-name-icon:"🎃";--bw-name-color:#ebb27c}
+body[data-bw-season="thanksgiving"]{--bw-name-icon:"🍂";--bw-name-color:#e5b17f}
+body[data-bw-season]:not([data-bw-season="christmas"]) #alphaListPanel .card .nameRow .name::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .crew-grid .crew h2::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .power .secondary-copy strong::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .cardTitle #officerName::after{
+  content:var(--bw-name-icon);content:var(--bw-name-icon) / "";display:inline-block;color:var(--bw-name-color);
+  font-size:.7em;margin-left:.45em;vertical-align:middle;opacity:.85;pointer-events:none;
+}
+body[data-bw-season="newyear"] #bwSeasonBanner{border-color:#8b8060;--bw-festive:#f7d98f}
+body[data-bw-season="valentine"] #bwSeasonBanner{--bw-festive:#f2b3c4}
+body[data-bw-season="stpatrick"] #bwSeasonBanner{--bw-festive:#a9e6b9}
+body[data-bw-season="independence"] #bwSeasonBanner{--bw-festive:#d6e9ff}
+body[data-bw-season="halloween"] #bwSeasonBanner{--bw-festive:#f3bd8b}
+body[data-bw-season="thanksgiving"] #bwSeasonBanner{--bw-festive:#efc190}
+
+/* Sparse edge particles only. Never capture clicks or cover the center of an officer's name. */
+#bwSeasonParticles{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
+#bwSeasonParticles span{position:absolute;top:-20px;left:var(--bw-x);font-size:var(--bw-size);line-height:1;color:var(--bw-color);opacity:.37;will-change:transform;
+ animation:bw-season-drift var(--bw-time) linear infinite;animation-delay:var(--bw-delay)}
+@keyframes bw-season-drift{from{transform:translate3d(0,-4px,0) rotate(0deg)}to{transform:translate3d(var(--bw-drift,8px),calc(100vh + 40px),0) rotate(75deg)}}
+@media(max-width:550px){
+ #bwSeasonBanner{padding:9px 6px;gap:5px 7px;margin:5px 0 8px}
+ #bwSeasonBanner .bw-season-message{font-size:12px;flex-basis:auto}
+ #bwSeasonBanner .bw-countdown{gap:4px;flex-basis:100%}
+ #bwSeasonBanner .bw-count-unit{min-width:34px;padding:5px 5px 4px}
+ #bwSeasonBanner .bw-count-unit b{font-size:19px}
+ #bwSeasonBanner .bw-count-unit small{font-size:8px}
+ #bwSeasonBanner .bw-central-note{font-size:9px}
+ #bwSeasonBanner .bw-season-ornaments span{opacity:.3}
+}
+@media(max-width:350px){#bwSeasonBanner .bw-count-unit{min-width:29px;padding-inline:3px}#bwSeasonBanner .bw-count-unit b{font-size:17px}#bwSeasonBanner .bw-count-colon{font-size:15px}#bwSeasonBanner .bw-countdown{gap:3px}}
+@media(prefers-reduced-motion:reduce){#bwSeasonParticles{display:none!important}#bwSeasonParticles span{animation:none!important}}
+
+/* Seasonal controls belong inside the identity heading, not above the iOS status bar. */
+#bwSeasonBanner[data-bw-placement]{
+ width:100%;min-width:0;margin:0;padding:8px 5px 1px;
+ border:0;border-top:1px solid #64849a55;border-radius:0;
+ background:transparent;box-shadow:none;gap:8px 12px;
+}
+.app>header>.head:has(>#bwSeasonBanner:not([hidden])){
+ grid-template-rows:auto auto!important;
+}
+.app>header>.head>#bwSeasonBanner[data-bw-placement="crew"]{
+ grid-column:1/-1!important;grid-row:2!important;
+ align-self:start;z-index:2;
+}
+#bwSeasonBanner[data-bw-placement] .bw-season-message{font-size:clamp(14px,2.2vw,16px);flex:0 1 auto}
+#bwSeasonBanner[data-bw-placement] .bw-season-music{order:1;min-height:31px}
+#bwSeasonBanner[data-bw-placement] .bw-countdown{order:2;flex:0 0 100%;max-width:100%}
+#bwSeasonBanner[data-bw-placement] .bw-central-note{order:3;flex:0 0 100%;text-align:center}
+body[data-bw-season] .container>.site-head:has(>#bwSeasonBanner:not([hidden])){flex-wrap:wrap;row-gap:12px}
+.container>.site-head>#bwSeasonBanner[data-bw-placement="home"]{flex:1 0 100%;padding-bottom:5px}
+.wrap>.hero>#bwSeasonBanner[data-bw-placement="power"]{margin-top:13px;padding-bottom:4px}
+@media(max-width:550px){
+ body[data-bw-season]>.container{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 8px))}
+ body[data-bw-season]>.wrap{padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 8px))}
+ #bwSeasonBanner[data-bw-placement]{padding:7px 1px 1px;gap:6px 10px}
+ #bwSeasonBanner[data-bw-placement] .bw-season-message{font-size:14px}
+ #bwSeasonBanner[data-bw-placement] .bw-season-music{min-height:31px}
+ #bwSeasonBanner[data-bw-placement] .bw-countdown{gap:4px}
+}
+
+/* Calendar-driven site-wide presentation. No changes to application logic or record state.
+   Every override is limited to a recognized holiday and screen display; the ordinary theme
+   (and the original contract print document) use the original styles unchanged. */
+@media screen {
+html[data-bw-season="christmas"]{--bw-bg:#081c19;--bw-surface:#14372d;--bw-raised:#21483a;--bw-dark:#102a24;--bw-line:#547961;--bw-accent:#f6c87c;--bw-action:#71363e;--bw-text:#f1f8ed;--bw-muted:#bfd7ca;--bw-gold:#ffe1a2;--bw-icon:"🎄"}
+html[data-bw-season="newyear"]{--bw-bg:#111323;--bw-surface:#24253d;--bw-raised:#35354e;--bw-dark:#1b1b2f;--bw-line:#746444;--bw-accent:#f6d47e;--bw-action:#67502b;--bw-text:#fff5e0;--bw-muted:#d2cbe0;--bw-gold:#ffe3a4;--bw-icon:"🎆"}
+html[data-bw-season="valentine"]{--bw-bg:#24121e;--bw-surface:#402337;--bw-raised:#523047;--bw-dark:#311a2b;--bw-line:#8d5976;--bw-accent:#ffb5d0;--bw-action:#7b3c61;--bw-text:#fff1f7;--bw-muted:#e8c5d5;--bw-gold:#ffc4d9;--bw-icon:"💝"}
+html[data-bw-season="stpatrick"]{--bw-bg:#071c12;--bw-surface:#123c25;--bw-raised:#1d5034;--bw-dark:#0f2c1b;--bw-line:#4d8057;--bw-accent:#b3ea91;--bw-action:#2b6b42;--bw-text:#f4ffef;--bw-muted:#c3dfc2;--bw-gold:#e9d88e;--bw-icon:"☘️"}
+html[data-bw-season="independence"]{--bw-bg:#101b35;--bw-surface:#1e3457;--bw-raised:#2c4368;--bw-dark:#152742;--bw-line:#667eaa;--bw-accent:#f2d7b3;--bw-action:#703b50;--bw-text:#f5f7ff;--bw-muted:#c5d4e9;--bw-gold:#ffe1ab;--bw-icon:"🇺🇸"}
+html[data-bw-season="halloween"]{--bw-bg:#191220;--bw-surface:#30223d;--bw-raised:#41304d;--bw-dark:#24192d;--bw-line:#825e88;--bw-accent:#ffb566;--bw-action:#714527;--bw-text:#fff3e8;--bw-muted:#d7c6dd;--bw-gold:#ffc785;--bw-icon:"🎃"}
+html[data-bw-season="thanksgiving"]{--bw-bg:#201711;--bw-surface:#3b2b21;--bw-raised:#514035;--bw-dark:#2f221a;--bw-line:#937452;--bw-accent:#f1c381;--bw-action:#78452d;--bw-text:#fff5e8;--bw-muted:#e2cdb7;--bw-gold:#fbd18c;--bw-icon:"🍂"}
+html[data-bw-season]{
+ color-scheme:dark;
+ --bg:var(--bw-bg);--surface:var(--bw-surface);--raised:var(--bw-raised);
+ --line:var(--bw-line);--text:var(--bw-text);--muted:var(--bw-muted);
+ --navy:var(--bw-text);--blue:var(--bw-accent);--blue-soft:var(--bw-raised);--primary:var(--bw-action);
+ background:var(--bw-bg)!important;color:var(--bw-text)!important;
+}
+body[data-bw-season]{
+ background:var(--bw-bg)!important;color:var(--bw-text)!important;
+ --bg:var(--bw-bg);--surface:var(--bw-surface);--raised:var(--bw-raised);
+ --line:var(--bw-line);--text:var(--bw-text);--muted:var(--bw-muted);
+ --navy:var(--bw-text);--blue:var(--bw-accent);--blue-soft:var(--bw-raised);--primary:var(--bw-action);
+}
+body[data-bw-season] .app,body[data-bw-season] .wrap,body[data-bw-season] .container{color:var(--bw-text)}
+body[data-bw-season] :is(.app>header,.app>header .infoHub,.app>header .alpha-tabs,.app .alpha-panel){background-color:transparent!important;color:var(--bw-text)!important}
+body[data-bw-season] .app>header{border-color:var(--bw-line)!important}
+body[data-bw-season] :is(.app>header .head,.wrap .hero,.container .hero){
+ background:linear-gradient(135deg,var(--bw-raised),var(--bw-surface) 75%)!important;
+ border-color:var(--bw-line)!important;border-bottom-color:var(--bw-accent)!important;color:var(--bw-text)!important;
+ box-shadow:0 3px 12px #0004,inset 0 1px 0 #ffffff12!important;
+}
+body[data-bw-season] .app>header .head .brandTitle{color:var(--bw-text)!important;-webkit-text-fill-color:var(--bw-text)!important;text-shadow:none!important}
+body[data-bw-season] .app>header .head .sub{color:var(--bw-muted)!important}
+body[data-bw-season] .app>header .head #topMode,body[data-bw-season] .wrap .preview{
+ background:var(--bw-raised)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+}
+/* Seasonal imagery replaces decorative identity marks, never navigation or status icons. */
+body[data-bw-season] :is(.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon){
+ position:relative!important;display:grid!important;place-items:center!important;color:transparent!important;
+ background:var(--bw-dark)!important;border:1px solid var(--bw-line)!important;border-radius:12px!important;filter:none!important;
+}
+body[data-bw-season] :is(.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon)>:is(svg,img){visibility:hidden!important}
+body[data-bw-season] :is(.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon)::after{
+ content:var(--bw-icon);content:var(--bw-icon) / "";position:absolute;inset:0;display:grid;place-items:center;
+ font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+ font-size:clamp(22px,4.8vw,34px);line-height:1;color:var(--bw-text);pointer-events:none;
+}
+body[data-bw-season] .container .crew-symbol::after{font-size:23px}
+body[data-bw-season] .wrap .hero h1::before{content:var(--bw-icon);content:var(--bw-icon) / "";margin-inline-end:.25em}
+body[data-bw-season] .app>header .head::after{background:none!important;opacity:0!important}
+body[data-bw-season] #bwSeasonBanner{--bw-festive:var(--bw-accent);background:var(--bw-surface);border-color:var(--bw-line);color:var(--bw-text)}
+body[data-bw-season] #bwSeasonBanner[data-bw-placement]{background:transparent;border-top-color:var(--bw-line)}
+body[data-bw-season] #bwSeasonBanner .bw-season-message strong{color:var(--bw-accent)}
+body[data-bw-season] #bwSeasonBanner .bw-season-music{background:var(--bw-dark);border-color:var(--bw-line);color:var(--bw-text)}
+body[data-bw-season] #bwSeasonBanner .bw-season-music[aria-pressed="true"]{background:var(--bw-action);border-color:var(--bw-accent);color:var(--bw-text)}
+body[data-bw-season] #bwSeasonBanner .bw-count-unit{background:var(--bw-dark);border-color:var(--bw-line);color:var(--bw-gold)}
+body[data-bw-season] #bwSeasonBanner :is(.bw-central-note,.bw-count-unit small,.bw-count-colon){color:var(--bw-muted)}
+/* OT summary, information hub and all list views. Leave top status accent and colored
+   availability rails/badges alone; the visible labels and numbers stay unchanged. */
+body[data-bw-season] .app>header>.hubHeading.alpha-command-centered-date{
+ background:var(--bw-raised)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important
+}
+body[data-bw-season] .app>header>.hubHeading.alpha-command-centered-date .hubDate{color:var(--bw-text)!important;-webkit-text-fill-color:var(--bw-text)!important}
+body[data-bw-season] .app>header .infoHub .stats>.stat{
+ background:var(--bw-dark)!important;border-inline-color:var(--bw-line)!important;border-bottom-color:var(--bw-line)!important;
+ box-shadow:inset 0 1px 0 #ffffff12!important;
+}
+body[data-bw-season] .app>header .infoHub .stats>.stat span:not(.alpha-command-stat-icon){color:var(--bw-muted)!important}
+body[data-bw-season] :is(.app>header .infoHub .hubGrid,#alphaListPanel .section,#alphaListPanel .ot-phase2-panel,.ot-phase2-panel,.app .note){
+ background:var(--bw-surface)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+}
+body[data-bw-season] :is(#alphaListPanel .section,#alphaListPanel .ot-phase2-panel){border-left-color:var(--bw-accent)!important}
+body[data-bw-season] .app>header .infoHub .hubGrid :is(.hubTestingRow,.hubCalloff){background:transparent!important;border-color:var(--bw-line)!important}
+body[data-bw-season] .app>header .infoHub :is(.hubLabel,.hubNotice,.hubDetail){color:var(--bw-muted)!important}
+body[data-bw-season] .app>header .infoHub :is(#alphaTestingType,#alphaTestingTomorrow,#calloffPhone){color:var(--bw-text)!important;-webkit-text-fill-color:var(--bw-text)!important}
+body[data-bw-season] :is(.ot-phase2-kicker,.ot-phase2-detail,.ot-phase2-freshness){color:var(--bw-muted)!important}
+body[data-bw-season] #otPhase2BlockDate{color:var(--bw-text)!important}
+body[data-bw-season] .ot-phase2-freshness{background:var(--bw-dark)!important;border-color:var(--bw-line)!important}
+body[data-bw-season] :is(#alphaListPanel .card,#alphaIEASPanel .ieas-card,.app .rowcard,.wrap .card){
+ background:var(--bw-dark)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+ box-shadow:0 2px 7px #0004!important;
+}
+body[data-bw-season] :is(#alphaListPanel .card .main,#alphaIEASPanel .ieas-card-main){background:transparent!important}
+body[data-bw-season] :is(#alphaListPanel .card .nameRow .name,#alphaIEASPanel .ieas-name-line strong,.wrap .cardTitle h3){color:var(--bw-text)!important;-webkit-text-fill-color:var(--bw-text)!important}
+body[data-bw-season] :is(#alphaListPanel .card .meta,#alphaListPanel .card .scheduled,#alphaListPanel .card .activityLine time,#alphaListPanel .card .activityLine span,#alphaListPanel .card .alpha-command-old-activity>summary,#alphaIEASPanel .ieas-last,#alphaIEASPanel .ieas-rotation-meta,.wrap .cardTitle p,.wrap .miniLabel){
+ color:var(--bw-muted)!important;
+}
+body[data-bw-season] :is(#alphaListPanel .card .main>.num,#alphaIEASPanel .ieas-card .ieas-number,.wrap .detail .bigValue){
+ background:var(--bw-raised)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+}
+body[data-bw-season] :is(#alphaListPanel .card .main>.num.off,#alphaIEASPanel .ieas-card .ieas-number-off){
+ background:var(--bw-surface)!important;color:var(--bw-muted)!important;
+}
+body[data-bw-season] :is(#alphaListPanel .card .main>.num::before,#alphaListPanel .card .alpha-call-number>span){color:var(--bw-muted)!important}
+body[data-bw-season] :is(#alphaListPanel .card .alpha-call-number,#alphaIEASPanel .ieas-card .ieas-call){
+ background:linear-gradient(140deg,var(--bw-raised),var(--bw-surface))!important;border-color:var(--bw-line)!important;
+ color:var(--bw-text)!important;-webkit-text-fill-color:var(--bw-text)!important;
+}
+body[data-bw-season] :is(#alphaListPanel .card .alpha-call-number strong,#alphaListPanel .card .alpha-call-number.alpha-command-digits-3 strong,#alphaListPanel .card .alpha-call-number.alpha-command-digits-4 strong){color:var(--bw-text)!important;-webkit-text-fill-color:var(--bw-text)!important}
+body[data-bw-season] :is(#alphaListPanel .card .actions,#alphaListPanel .card .reorderTools,#alphaListPanel .card .editor,#alphaIEASPanel .ieas-card-tools,#alphaIEASPanel .ieas-entry,#alphaIEASPanel .ieas-move-entry,.app .historyItem,.wrap .cardHeader,.wrap .recent,.wrap #editPanel){
+ background:var(--bw-surface)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+}
+/* All navigation and common action surfaces. Use a distinct themed selected state. */
+body[data-bw-season] :is(.app>header .alpha-tabs [role="tab"],body>.alpha-tabs.alpha-bottom-navigation [role="tab"]){background:var(--bw-surface)!important;border-color:var(--bw-line)!important;color:var(--bw-muted)!important}
+body[data-bw-season] :is(.app>header .alpha-tabs [role="tab"][aria-selected="true"],body>.alpha-tabs.alpha-bottom-navigation [role="tab"][aria-selected="true"]){
+ background:var(--bw-action)!important;border-color:var(--bw-accent)!important;color:var(--bw-text)!important;box-shadow:inset 0 1px 0 #ffffff25!important;
+}
+body[data-bw-season] :is(.app>header .alpha-tabs [role="tab"] .alpha-command-tab-icon,body>.alpha-tabs.alpha-bottom-navigation [role="tab"] .alpha-command-tab-icon,.alpha-crews-nav-icon,.alpha-crews-nav-label){color:var(--bw-muted)!important}
+body[data-bw-season] :is(.app>header .alpha-tabs [aria-selected="true"] .alpha-command-tab-icon,body>.alpha-tabs.alpha-bottom-navigation [aria-selected="true"] .alpha-command-tab-icon){color:var(--bw-text)!important}
+body[data-bw-season] >.alpha-tabs.alpha-bottom-navigation{background:linear-gradient(160deg,var(--bw-raised),var(--bw-surface))!important;border-color:var(--bw-line)!important}
+body[data-bw-season] >.alpha-tabs.alpha-bottom-navigation::before{background:linear-gradient(90deg,transparent,var(--bw-accent),transparent)!important;box-shadow:none!important}
+body[data-bw-season] >.alpha-tabs.alpha-bottom-navigation [role="tab"][aria-selected="true"]::after{background:var(--bw-accent)!important}
+body[data-bw-season] .alpha-crews-nav-link{color:var(--bw-muted)!important}
+body[data-bw-season] :is(.app .crewHomeLink,body>.crewHomeFloating,.wrap .back,.wrap>nav .back){
+ background:var(--bw-action)!important;border-color:var(--bw-accent)!important;color:var(--bw-text)!important;
+}
+body[data-bw-season] :is(.app>header .exec-tab-heading strong,.app>header .exec-tab-heading span){color:var(--bw-muted)!important}
+body[data-bw-season] :is(button.dark,.app>header .infoHub .tools button,#alphaListPanel .card .actions button,#alphaListPanel .card .reorderTools button,#alphaIEASPanel .ieas-card-tools button,#alphaIEASPanel .ieas-form-actions button,#alphaIEASPanel .ieas-toolbar button,#alphaCalendarPanel .alpha-calendar-nav button,#alphaCalendarPanel .alpha-calendar-tools button,#alphaStatsPanel .otstats-title-row button,#alphaStatsPanel button.dark,.wrap button,.wrap .buttonlink):not(.removeOfficerBtn):not(.danger):not(.red):not(.blue){
+ background:linear-gradient(145deg,var(--bw-raised),var(--bw-surface))!important;color:var(--bw-text)!important;border-color:var(--bw-line)!important;
+}
+body[data-bw-season] :is(button.blue,#alphaListPanel .card .actions button:first-child,.wrap button.primary){
+ background:var(--bw-action)!important;color:var(--bw-text)!important;border-color:var(--bw-accent)!important;
+}
+body[data-bw-season] .removeOfficerBtn{background:#48272b!important;border-color:#9c646b!important;color:#ffd5d9!important}
+body[data-bw-season] :is(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline-color:var(--bw-accent)!important}
+body[data-bw-season] :is(dialog,#ieasHistoryDialog,.wrap #signInModal){background:var(--bw-surface)!important;color:var(--bw-text)!important;border-color:var(--bw-line)!important}
+body[data-bw-season] :is(dialog .modal,#ieasHistoryDialog .modal,.wrap #signInModal .modal){background:linear-gradient(145deg,var(--bw-raised),var(--bw-dark))!important;color:var(--bw-text)!important}
+body[data-bw-season] :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea,#alphaListPanel .card .editor input,#alphaListPanel .card .editor select,#alphaIEASPanel .ieas-entry-grid input,#alphaIEASPanel .ieas-entry-grid select){
+ background:var(--bw-dark)!important;color:var(--bw-text)!important;border-color:var(--bw-line)!important;color-scheme:dark;
+}
+body[data-bw-season] input::placeholder,body[data-bw-season] textarea::placeholder{color:var(--bw-muted)!important}
+body[data-bw-season] :is(.toast,#accessList>div,.ieas-history-item){background:var(--bw-raised)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important}
+body[data-bw-season] :is(.ieas-history-item.ieas-cancelled){background:var(--bw-dark)!important}
+/* IE/AS, calendar and OT statistics use the same color family. Keep semantic duty/training/
+   OT indicators, availability badges, errors and the podium medal colors untouched. */
+body[data-bw-season] :is(#alphaIEASPanel .ieas-head,#alphaIEASPanel .ieas-summary,#alphaCalendarPanel .alpha-calendar,#alphaCalendarPanel .alpha-calendar-table,#alphaCalendarPanel .alpha-training-card,#alphaStatsPanel .alpha-monthly-summary,#alphaStatsPanel .otworked-podium-card,#alphaStatsPanel .otstats-chart-card,#alphaStatsPanel .alpha-ot-card,.otworked-record-card,.called-off-stats){
+ background:var(--bw-surface)!important;color:var(--bw-text)!important;border-color:var(--bw-line)!important;
+}
+body[data-bw-season] :is(#alphaIEASPanel .ieas-head h2,#alphaIEASPanel .ieas-summary strong,#alphaIEASPanel .ieas-toolbar h3,#alphaCalendarPanel .alpha-calendar-nav h2,#alphaCalendarPanel .alpha-training-roster>h3,#alphaCalendarPanel .alpha-training-heading h4,#alphaStatsPanel .otstats-title-row h2,#alphaStatsPanel .otstats-history>h3,#alphaStatsPanel .otstats-chart-card h3,#alphaStatsPanel .otworked-podium-header h3,#alphaStatsPanel .alpha-monthly-summary-heading h2,#alphaStatsPanel .alpha-ot-month-stats strong){
+ color:var(--bw-text)!important;-webkit-text-fill-color:var(--bw-text)!important;
+}
+body[data-bw-season] :is(#alphaIEASPanel .ieas-head p,#alphaIEASPanel .ieas-summary span,#alphaIEASPanel .ieas-guide,#alphaIEASPanel .ieas-reorder-hint,#alphaCalendarPanel .alpha-calendar-kicker,#alphaCalendarPanel .alpha-calendar-note,#alphaCalendarPanel .alpha-calendar-legend,#alphaCalendarPanel .alpha-training-source,#alphaStatsPanel .otstats-description,#alphaStatsPanel .otstats-chart-desc,#alphaStatsPanel .otworked-podium-header p,#alphaStatsPanel .alpha-training-source,#alphaStatsPanel .otstats-chart-month,#alphaStatsPanel .otstats-bar-value){
+ color:var(--bw-muted)!important;
+}
+body[data-bw-season] :is(#alphaCalendarPanel .alpha-calendar-table th,#alphaCalendarPanel .alpha-calendar-table td,#alphaCalendarPanel .alpha-training-names li,#alphaStatsPanel .alpha-ot-month-stats span,.otworked-all-row,.otworked-day-group,.otstats-bar-track){
+ background:var(--bw-dark)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+}
+body[data-bw-season] #alphaCalendarPanel .alpha-calendar-table td.alpha-workday{background:var(--bw-raised)!important;border-color:var(--bw-accent)!important}
+body[data-bw-season] #alphaCalendarPanel .alpha-calendar-table td[aria-current="date"]{border-color:var(--bw-accent)!important;box-shadow:inset 0 0 0 1px var(--bw-accent)!important}
+body[data-bw-season] :is(#alphaCalendarPanel .alpha-calendar-day,#alphaCalendarPanel .alpha-calendar-date){color:var(--bw-text)!important}
+body[data-bw-season] #alphaCalendarPanel .alpha-calendar-swatch.work{background:var(--bw-raised)!important;border-color:var(--bw-accent)!important}
+body[data-bw-season] .otworked-day-group h4{background:var(--bw-raised)!important;color:var(--bw-text)!important}
+body[data-bw-season] #alphaStatsPanel .otstats-bar-fill{background:var(--bw-accent)!important;border-color:var(--bw-accent)!important}
+body[data-bw-season] #alphaStatsPanel .otstats-bar-current .otstats-bar-fill{background:var(--bw-action)!important;border-color:var(--bw-accent)!important}
+body[data-bw-season] #alphaStatsPanel .otstats-line-svg text{fill:var(--bw-muted)!important}
+body[data-bw-season] #alphaStatsPanel .otstats-line-svg path[stroke="#8fd8c2"]{stroke:var(--bw-accent)!important}
+body[data-bw-season] #alphaStatsPanel .otstats-line-svg circle[fill="#8fd8c2"]{fill:var(--bw-accent)!important}
+body[data-bw-season] :is(#alphaIEASPanel .ieas-shell,#alphaStatsPanel .otstats-shell,#alphaStatsPanel .otstats-history,#alphaCalendarPanel .alpha-training-roster,#alphaCalendarPanel .exec-calendar-layout){background:transparent!important;color:var(--bw-text)!important;border-color:var(--bw-line)!important}
+body[data-bw-season] :is(#alphaCalendarPanel .exec-agenda,#alphaCalendarPanel .exec-agenda-card,#alphaCalendarPanel .exec-agenda-day,#alphaCalendarPanel .exec-agenda-line,#alphaCalendarPanel .exec-agenda-training,#alphaCalendarPanel .exec-agenda-ot,#alphaStatsPanel .alpha-monthly-metric){background:var(--bw-dark)!important;color:var(--bw-text)!important;border-color:var(--bw-line)!important}
+body[data-bw-season] :is(#alphaStatsPanel .alpha-monthly-metric strong,#alphaStatsPanel .alpha-monthly-metric b,.otworked-all-total){color:var(--bw-text)!important}
+body[data-bw-season] :is(.otstats-line-svg,.otstats-bar-grid){background:transparent!important}
+/* Crew selection, Power crew, and linked contract reader. */
+body[data-bw-season] :is(.container .site-head,.container .footer,.wrap>nav,.wrap .recent li){border-color:var(--bw-line)!important}
+body[data-bw-season] :is(.container .identity strong,.container .intro h1,.container .crew h2,.container .secondary-copy strong,.wrap h1,.wrap .toolbar h2,.wrap .bigValue){color:var(--bw-text)!important}
+body[data-bw-season] :is(.container .identity small,.container .intro p,.container .crew p,.container .secondary-copy span,.container .section-label,.container .footer,.wrap .subtitle,.wrap .brand,.wrap .authStatus){color:var(--bw-muted)!important}
+body[data-bw-season] :is(.container .intro .eyebrow,.wrap .eyebrow){color:var(--bw-accent)!important}
+body[data-bw-season] :is(.container .crew,.container .power,.container .contract,.wrap .card,.wrap #loading){
+ background:linear-gradient(145deg,var(--bw-raised),var(--bw-surface))!important;color:var(--bw-text)!important;border-color:var(--bw-line)!important;
+}
+body[data-bw-season] .container .crew::before{background:var(--bw-accent)}
+body[data-bw-season] :is(.container .crew-arrow,.container .trailing,.container .contract-icon){color:var(--bw-accent)!important}
+body[data-bw-season] .container .contract-icon{background:var(--bw-dark)!important;border-color:var(--bw-line)!important}
+body[data-bw-season] .wrap .hero{padding-inline:14px;border:1px solid var(--bw-line);border-radius:12px}
+body[data-bw-season] .wrap .pending{background:var(--bw-surface)!important;border-color:var(--bw-accent)!important;color:var(--bw-muted)!important}
+body[data-bw-season] .wrap .pending strong{color:var(--bw-accent)!important}
+body[data-bw-season][data-bw-page="contract"]{--paper:var(--bw-surface);--page:var(--bw-bg);--ink:var(--bw-text);--line-dark:var(--bw-line)}
+body[data-bw-season][data-bw-page="contract"] :is(.topbar,.hero,.finder,.toc,.main,.main-heading,.source-notice,#searchResults,.search-hit,.holiday-list li,.quick a,.toc summary,.meta-row span,.home-button,.chapter-heading,.chapter-footer,.table-scroll,.wage-table th,.wage-table td,.chapter-clause){
+ border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+}
+body[data-bw-season][data-bw-page="contract"] :is(.topbar,.finder,.toc,.main,#searchResults,.search-hit,.holiday-list li){
+ background:var(--bw-surface)!important;
+}
+body[data-bw-season][data-bw-page="contract"] :is(.main-heading,.toc summary,.source-notice,.quick a,.meta-row span,.home-button,.section-heading,.wage-table thead th,.wage-table tbody tr:nth-child(even),#clearSearch,#showMore,.main-heading button){
+ background:var(--bw-raised)!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+}
+body[data-bw-season][data-bw-page="contract"] :is(.brand-copy strong,.finder-head label,.chapter-heading h2,.sub-heading,.chapter-clause,.results-head h2,.search-hit p){color:var(--bw-text)!important}
+body[data-bw-season][data-bw-page="contract"] :is(.brand-copy small,.hero p,.finder-head small,#searchStatus,.quick-label,.toc-category,.toc-link,.main-heading p,.chapter-footer,.results-head span,.source-footer,.input-wrap svg,.search-hit-open){color:var(--bw-muted)!important}
+body[data-bw-season][data-bw-page="contract"] :is(.eyebrow,.chapter-tag,.chapter-footer a,.search-hit-kicker,.sub-heading){color:var(--bw-accent)!important}
+body[data-bw-season][data-bw-page="contract"] .section-heading{border-left-color:var(--bw-accent)!important}
+body[data-bw-season][data-bw-page="contract"] :is(.toc-link:hover,.toc-link.active,.quick a:hover,.search-hit:hover){background:var(--bw-action)!important;color:var(--bw-text)!important}
+body[data-bw-season][data-bw-page="contract"] :is(.chapter,.chapter-heading,.chapter-footer,.toc details[open] #tocList){border-color:var(--bw-line)!important}
+body[data-bw-season][data-bw-page="contract"] #bwSeasonBanner[data-bw-placement="contract"]{margin-top:15px}
+}
+@media print{
+ body[data-bw-page="contract"] #bwSeasonBanner,body[data-bw-page="contract"] #bwSeasonParticles{display:none!important}
+}
+
+
+/* Final live-view pass for summary tiles and secondary statistics headings. */
+@media screen {
+ body[data-bw-season] #alphaStatsPanel .otstats-title-row,
+ body[data-bw-season] #alphaStatsPanel .alpha-ot-month,
+ body[data-bw-season] #alphaCalendarPanel .alpha-ot-month,
+ body[data-bw-season] #alphaIEASPanel .ieas-summary span{
+  background:linear-gradient(135deg,var(--bw-raised),var(--bw-surface))!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
+ }
+ body[data-bw-season] #alphaStatsPanel .alpha-ot-month :is(h3,h4){color:var(--bw-text)!important}
+ body[data-bw-season] #alphaStatsPanel .otworked-person{background:linear-gradient(transparent,var(--bw-dark))!important}
+ body[data-bw-season] .wrap .hero>#bwSeasonBanner[data-bw-placement="power"]{margin-top:13px;padding-bottom:4px}
+ body[data-bw-season] #alphaIEASPanel .ieas-head::before,
+ body[data-bw-season] #alphaStatsPanel .otstats-title-row::before{background:var(--bw-accent)!important;box-shadow:none!important}
+}
