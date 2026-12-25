@@ -1,0 +1,14 @@
+/* Display-only eligibility contrast. The existing renderers already mark an officer
+   with no eligible OT rank (.num.off), or not available for IE/AS (.ieas-number-off).
+   Mute the whole card without changing eligibility, ranking, permissions, or editing. */
+@media screen {
+ #alphaListPanel .card:has(>.main>.num.off),
+ #alphaIEASPanel .ieas-card:has(.ieas-number-off) {
+  filter:grayscale(90%) brightness(82%)!important;
+ }
+ /* Retain the normal focus outline on interactive controls, even on muted cards. */
+ #alphaListPanel .card:has(>.main>.num.off):focus-within,
+ #alphaIEASPanel .ieas-card:has(.ieas-number-off):focus-within {
+  filter:grayscale(80%) brightness(92%)!important;
+ }
+}
