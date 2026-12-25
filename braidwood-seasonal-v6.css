@@ -356,6 +356,7 @@ body[data-bw-season][data-bw-page="contract"] #bwSeasonBanner[data-bw-placement=
 @media screen {
  body[data-bw-season] #alphaStatsPanel .otstats-title-row,
  body[data-bw-season] #alphaStatsPanel .alpha-ot-month,
+ body[data-bw-season] #alphaCalendarPanel .alpha-ot-month,
  body[data-bw-season] #alphaIEASPanel .ieas-summary span{
   background:linear-gradient(135deg,var(--bw-raised),var(--bw-surface))!important;border-color:var(--bw-line)!important;color:var(--bw-text)!important;
  }
