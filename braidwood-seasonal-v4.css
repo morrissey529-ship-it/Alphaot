@@ -1,0 +1,154 @@
+/* Seasonal presentation only. No changes to OT, permissions, records, status colors or navigation. */
+#bwSeasonBanner[hidden],#bwSeasonParticles[hidden]{display:none!important}
+#bwSeasonBanner{
+  --bw-festive:#f0ce82;
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;
+  width:100%;margin:8px 0 10px;padding:11px 14px;
+  border:1px solid #486a82;border-radius:10px;
+  background:linear-gradient(112deg,#0c1f30,#162f43 55%,#0b1e2d);
+  color:#eaf4fc;text-align:center;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  box-shadow:inset 0 1px 0 #f1f8ff12;
+}
+#bwSeasonBanner .bw-season-message{position:relative;z-index:1;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:.01em}
+#bwSeasonBanner .bw-season-icon{margin-right:6px;display:inline-block}
+#bwSeasonBanner .bw-season-message strong{color:var(--bw-festive);font-weight:800}
+#bwSeasonBanner .bw-countdown{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:5px;min-width:0;position:relative;z-index:1}
+#bwSeasonBanner .bw-countdown[hidden]{display:none!important}
+#bwSeasonBanner .bw-count-unit{display:grid;grid-template-rows:auto auto;place-items:center;min-width:35px;padding:6px 5px 4px;border:1px solid #6c6d63;border-radius:7px;background:#0a1a28;color:#f6db94;font-variant-numeric:tabular-nums}
+#bwSeasonBanner .bw-count-unit b{display:block;font-size:clamp(18px,3.8vw,24px);font-weight:790;line-height:1.05;min-width:2ch;text-align:center}
+#bwSeasonBanner .bw-count-unit:last-child b{min-width:3ch;color:#fff0b9}
+#bwSeasonBanner .bw-count-unit small{display:block;margin-top:3px;color:#b1c5d3;font-size:9px;font-weight:650;line-height:1.1;text-transform:uppercase;letter-spacing:.03em}
+#bwSeasonBanner .bw-count-colon{color:#bfc5b8;font-weight:700;font-size:18px;align-self:flex-start;padding-top:5px}
+#bwSeasonBanner .bw-central-note{color:#9fb9ca;font-size:10px;white-space:nowrap}
+#bwSeasonBanner .bw-central-note[hidden]{display:none!important}
+#bwSeasonBanner .bw-season-ornaments{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bwSeasonBanner .bw-season-ornaments span{position:absolute;left:var(--bw-x);top:var(--bw-y);font-size:var(--bw-size,15px);color:var(--bw-color,#f6d68b);opacity:.47;line-height:1;text-shadow:0 0 7px currentColor}
+
+/* Christmas bulbs trace the entire card perimeter without changing card colors or layout. */
+body[data-bw-season="christmas"] :is(#bwSeasonBanner:not([data-bw-placement]),.app>header .head,.app .card,.app .rowcard,.app .ieas-card,.app .alpha-training-card,.app .alpha-ot-card,.app .otstats-chart-card,.app .otworked-podium-card,.app .otworked-record-card,.app .alpha-monthly-summary,.app .ot-phase2-panel,.app .powercard,.container .crew,.container .power,.container .contract,.wrap .card){position:relative}
+body[data-bw-season="christmas"] :is(#bwSeasonBanner:not([data-bw-placement]),.app>header .head,.app .card,.app .rowcard,.app .ieas-card,.app .alpha-training-card,.app .alpha-ot-card,.app .otstats-chart-card,.app .otworked-podium-card,.app .otworked-record-card,.app .alpha-monthly-summary,.app .ot-phase2-panel,.app .powercard,.container .crew,.container .power,.container .contract,.wrap .card)::after{
+  content:"" !important;display:block !important;position:absolute !important;
+  inset:0 !important;width:auto !important;height:auto !important;transform:none !important;
+  margin:0 !important;border:0 !important;border-radius:inherit !important;
+  pointer-events:none !important;z-index:3;opacity:1 !important;
+  box-shadow:none !important;filter:none !important;mask-image:none !important;-webkit-mask-image:none !important;
+  background-color:transparent !important;
+  background-image:
+    radial-gradient(circle at 8px 5px,#fff3e8 0 1.15px,#ff414b 1.45px 2.9px,rgba(255,65,75,.57) 3px,transparent 5px),
+    radial-gradient(circle at 24px 5px,#fff8d9 0 1.15px,#ffcf3c 1.45px 2.9px,rgba(255,207,60,.22) 3px,transparent 5px),
+    radial-gradient(circle at 40px 5px,#e5fff2 0 1.15px,#2cff85 1.45px 2.9px,rgba(44,255,133,.72) 3px,transparent 5px),
+    radial-gradient(circle at 56px 5px,#e1f5ff 0 1.15px,#40aaff 1.45px 2.9px,rgba(64,170,255,.25) 3px,transparent 5px),
+    radial-gradient(circle at 5px 8px,#fff3e8 0 1.15px,#ff414b 1.45px 2.9px,rgba(255,65,75,.57) 3px,transparent 5px),
+    radial-gradient(circle at 5px 24px,#fff8d9 0 1.15px,#ffcf3c 1.45px 2.9px,rgba(255,207,60,.22) 3px,transparent 5px),
+    radial-gradient(circle at 5px 40px,#e5fff2 0 1.15px,#2cff85 1.45px 2.9px,rgba(44,255,133,.72) 3px,transparent 5px),
+    radial-gradient(circle at 5px 56px,#e1f5ff 0 1.15px,#40aaff 1.45px 2.9px,rgba(64,170,255,.25) 3px,transparent 5px),
+    radial-gradient(circle at 8px 5px,#fff3e8 0 1.15px,#ff414b 1.45px 2.9px,rgba(255,65,75,.57) 3px,transparent 5px),
+    radial-gradient(circle at 24px 5px,#fff8d9 0 1.15px,#ffcf3c 1.45px 2.9px,rgba(255,207,60,.22) 3px,transparent 5px),
+    radial-gradient(circle at 40px 5px,#e5fff2 0 1.15px,#2cff85 1.45px 2.9px,rgba(44,255,133,.72) 3px,transparent 5px),
+    radial-gradient(circle at 56px 5px,#e1f5ff 0 1.15px,#40aaff 1.45px 2.9px,rgba(64,170,255,.25) 3px,transparent 5px),
+    radial-gradient(circle at 5px 8px,#fff3e8 0 1.15px,#ff414b 1.45px 2.9px,rgba(255,65,75,.57) 3px,transparent 5px),
+    radial-gradient(circle at 5px 24px,#fff8d9 0 1.15px,#ffcf3c 1.45px 2.9px,rgba(255,207,60,.22) 3px,transparent 5px),
+    radial-gradient(circle at 5px 40px,#e5fff2 0 1.15px,#2cff85 1.45px 2.9px,rgba(44,255,133,.72) 3px,transparent 5px),
+    radial-gradient(circle at 5px 56px,#e1f5ff 0 1.15px,#40aaff 1.45px 2.9px,rgba(64,170,255,.25) 3px,transparent 5px) !important;
+  background-size:64px 10px,64px 10px,64px 10px,64px 10px,10px 64px,10px 64px,10px 64px,10px 64px,64px 10px,64px 10px,64px 10px,64px 10px,10px 64px,10px 64px,10px 64px,10px 64px !important;
+  background-position:left var(--bw-light-step,0px) top 0,left var(--bw-light-step,0px) top 0,left var(--bw-light-step,0px) top 0,left var(--bw-light-step,0px) top 0,
+    right 0 top var(--bw-light-step,0px),right 0 top var(--bw-light-step,0px),right 0 top var(--bw-light-step,0px),right 0 top var(--bw-light-step,0px),
+    left calc(0px - var(--bw-light-step,0px)) bottom 0,left calc(0px - var(--bw-light-step,0px)) bottom 0,left calc(0px - var(--bw-light-step,0px)) bottom 0,left calc(0px - var(--bw-light-step,0px)) bottom 0,
+    left 0 top calc(0px - var(--bw-light-step,0px)),left 0 top calc(0px - var(--bw-light-step,0px)),left 0 top calc(0px - var(--bw-light-step,0px)),left 0 top calc(0px - var(--bw-light-step,0px)) !important;
+  background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,repeat-y,repeat-y,repeat-y,repeat-y,repeat-x,repeat-x,repeat-x,repeat-x,repeat-y,repeat-y,repeat-y,repeat-y !important;
+  animation:bw-card-light-chase 3.6s steps(1,end) infinite;
+}
+/* Stagger adjacent cards; step once every 0.9s to avoid quick flashing. */
+body[data-bw-season="christmas"] :is(#bwSeasonBanner:not([data-bw-placement]),.app>header .head,.app .card,.app .rowcard,.app .ieas-card,.app .alpha-training-card,.app .alpha-ot-card,.app .otstats-chart-card,.app .otworked-podium-card,.app .otworked-record-card,.app .alpha-monthly-summary,.app .ot-phase2-panel,.app .powercard,.container .crew,.container .power,.container .contract,.wrap .card):nth-child(even)::after{animation-delay:-.9s}
+@keyframes bw-card-light-chase{
+ 0%,100%{--bw-light-step:0px}
+ 25%{--bw-light-step:16px}
+ 50%{--bw-light-step:32px}
+ 75%{--bw-light-step:48px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-bw-season="christmas"] :is(#bwSeasonBanner:not([data-bw-placement]),.app>header .head,.app .card,.app .rowcard,.app .ieas-card,.app .alpha-training-card,.app .alpha-ot-card,.app .otstats-chart-card,.app .otworked-podium-card,.app .otworked-record-card,.app .alpha-monthly-summary,.app .ot-phase2-panel,.app .powercard,.container .crew,.container .power,.container .contract,.wrap .card)::after{animation:none!important}
+}
+
+/* Music is deliberately opt-in. Use a compact control in the existing seasonal banner. */
+#bwSeasonBanner .bw-season-music{
+ position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;
+ gap:5px;flex:0 0 auto;min-width:0;min-height:30px;margin:0;padding:5px 9px;
+ border:1px solid #63849a;border-radius:7px;background:#11283a;color:#d7e8f4;
+ font:650 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ cursor:pointer;box-shadow:none;text-decoration:none;text-transform:none;letter-spacing:0;
+}
+#bwSeasonBanner .bw-season-music[aria-pressed="true"]{border-color:#ebd48f;color:#ffebad;background:#263746}
+#bwSeasonBanner .bw-season-music:focus-visible{outline:2px solid #a6ddff;outline-offset:2px}
+#bwSeasonBanner .bw-season-music svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+#bwSeasonBanner .bw-season-music[hidden]{display:none!important}
+
+/* Other holidays use small, non-intrusive name accents, not skill/status badges. */
+body[data-bw-season="newyear"]{--bw-name-icon:"✦";--bw-name-color:#f2cb78}
+body[data-bw-season="valentine"]{--bw-name-icon:"♥";--bw-name-color:#e9a3b4}
+body[data-bw-season="stpatrick"]{--bw-name-icon:"☘";--bw-name-color:#82c9a4}
+body[data-bw-season="independence"]{--bw-name-icon:"★";--bw-name-color:#ecb2af}
+body[data-bw-season="halloween"]{--bw-name-icon:"🎃";--bw-name-color:#ebb27c}
+body[data-bw-season="thanksgiving"]{--bw-name-icon:"🍂";--bw-name-color:#e5b17f}
+body[data-bw-season]:not([data-bw-season="christmas"]) #alphaListPanel .card .nameRow .name::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .crew-grid .crew h2::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .power .secondary-copy strong::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .cardTitle #officerName::after{
+  content:var(--bw-name-icon);content:var(--bw-name-icon) / "";display:inline-block;color:var(--bw-name-color);
+  font-size:.7em;margin-left:.45em;vertical-align:middle;opacity:.85;pointer-events:none;
+}
+body[data-bw-season="newyear"] #bwSeasonBanner{border-color:#8b8060;--bw-festive:#f7d98f}
+body[data-bw-season="valentine"] #bwSeasonBanner{--bw-festive:#f2b3c4}
+body[data-bw-season="stpatrick"] #bwSeasonBanner{--bw-festive:#a9e6b9}
+body[data-bw-season="independence"] #bwSeasonBanner{--bw-festive:#d6e9ff}
+body[data-bw-season="halloween"] #bwSeasonBanner{--bw-festive:#f3bd8b}
+body[data-bw-season="thanksgiving"] #bwSeasonBanner{--bw-festive:#efc190}
+
+/* Sparse edge particles only. Never capture clicks or cover the center of an officer's name. */
+#bwSeasonParticles{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
+#bwSeasonParticles span{position:absolute;top:-20px;left:var(--bw-x);font-size:var(--bw-size);line-height:1;color:var(--bw-color);opacity:.37;will-change:transform;
+ animation:bw-season-drift var(--bw-time) linear infinite;animation-delay:var(--bw-delay)}
+@keyframes bw-season-drift{from{transform:translate3d(0,-4px,0) rotate(0deg)}to{transform:translate3d(var(--bw-drift,8px),calc(100vh + 40px),0) rotate(75deg)}}
+@media(max-width:550px){
+ #bwSeasonBanner{padding:9px 6px;gap:5px 7px;margin:5px 0 8px}
+ #bwSeasonBanner .bw-season-message{font-size:12px;flex-basis:auto}
+ #bwSeasonBanner .bw-countdown{gap:4px;flex-basis:100%}
+ #bwSeasonBanner .bw-count-unit{min-width:34px;padding:5px 5px 4px}
+ #bwSeasonBanner .bw-count-unit b{font-size:19px}
+ #bwSeasonBanner .bw-count-unit small{font-size:8px}
+ #bwSeasonBanner .bw-central-note{font-size:9px}
+ #bwSeasonBanner .bw-season-ornaments span{opacity:.3}
+}
+@media(max-width:350px){#bwSeasonBanner .bw-count-unit{min-width:29px;padding-inline:3px}#bwSeasonBanner .bw-count-unit b{font-size:17px}#bwSeasonBanner .bw-count-colon{font-size:15px}#bwSeasonBanner .bw-countdown{gap:3px}}
+@media(prefers-reduced-motion:reduce){#bwSeasonParticles{display:none!important}#bwSeasonParticles span{animation:none!important}}
+
+/* Seasonal controls belong inside the identity heading, not above the iOS status bar. */
+#bwSeasonBanner[data-bw-placement]{
+ width:100%;min-width:0;margin:0;padding:8px 5px 1px;
+ border:0;border-top:1px solid #64849a55;border-radius:0;
+ background:transparent;box-shadow:none;gap:8px 12px;
+}
+.app>header>.head:has(>#bwSeasonBanner:not([hidden])){
+ grid-template-rows:auto auto!important;
+}
+.app>header>.head>#bwSeasonBanner[data-bw-placement="crew"]{
+ grid-column:1/-1!important;grid-row:2!important;
+ align-self:start;z-index:2;
+}
+#bwSeasonBanner[data-bw-placement] .bw-season-message{font-size:clamp(14px,2.2vw,16px);flex:0 1 auto}
+#bwSeasonBanner[data-bw-placement] .bw-season-music{order:1;min-height:31px}
+#bwSeasonBanner[data-bw-placement] .bw-countdown{order:2;flex:0 0 100%;max-width:100%}
+#bwSeasonBanner[data-bw-placement] .bw-central-note{order:3;flex:0 0 100%;text-align:center}
+body[data-bw-season] .container>.site-head:has(>#bwSeasonBanner:not([hidden])){flex-wrap:wrap;row-gap:12px}
+.container>.site-head>#bwSeasonBanner[data-bw-placement="home"]{flex:1 0 100%;padding-bottom:5px}
+.wrap>.hero>#bwSeasonBanner[data-bw-placement="power"]{margin-top:13px;padding-bottom:4px}
+@media(max-width:550px){
+ body[data-bw-season]>.container{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 8px))}
+ body[data-bw-season]>.wrap{padding-top:max(22px,calc(env(safe-area-inset-top,0px) + 8px))}
+ #bwSeasonBanner[data-bw-placement]{padding:7px 1px 1px;gap:6px 10px}
+ #bwSeasonBanner[data-bw-placement] .bw-season-message{font-size:14px}
+ #bwSeasonBanner[data-bw-placement] .bw-season-music{min-height:31px}
+ #bwSeasonBanner[data-bw-placement] .bw-countdown{gap:4px}
+}
