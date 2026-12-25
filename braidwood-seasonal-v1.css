@@ -1,0 +1,92 @@
+/* Seasonal presentation only. No changes to OT, permissions, records, status colors or navigation. */
+#bwSeasonBanner[hidden],#bwSeasonParticles[hidden]{display:none!important}
+#bwSeasonBanner{
+  --bw-festive:#f0ce82;
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;
+  width:100%;margin:8px 0 10px;padding:11px 14px;
+  border:1px solid #486a82;border-radius:10px;
+  background:linear-gradient(112deg,#0c1f30,#162f43 55%,#0b1e2d);
+  color:#eaf4fc;text-align:center;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  box-shadow:inset 0 1px 0 #f1f8ff12;
+}
+#bwSeasonBanner .bw-season-message{position:relative;z-index:1;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:.01em}
+#bwSeasonBanner .bw-season-icon{margin-right:6px;display:inline-block}
+#bwSeasonBanner .bw-season-message strong{color:var(--bw-festive);font-weight:800}
+#bwSeasonBanner .bw-countdown{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:5px;min-width:0;position:relative;z-index:1}
+#bwSeasonBanner .bw-countdown[hidden]{display:none!important}
+#bwSeasonBanner .bw-count-unit{display:grid;grid-template-rows:auto auto;place-items:center;min-width:35px;padding:6px 5px 4px;border:1px solid #6c6d63;border-radius:7px;background:#0a1a28;color:#f6db94;font-variant-numeric:tabular-nums}
+#bwSeasonBanner .bw-count-unit b{display:block;font-size:clamp(18px,3.8vw,24px);font-weight:790;line-height:1.05;min-width:2ch;text-align:center}
+#bwSeasonBanner .bw-count-unit:last-child b{min-width:3ch;color:#fff0b9}
+#bwSeasonBanner .bw-count-unit small{display:block;margin-top:3px;color:#b1c5d3;font-size:9px;font-weight:650;line-height:1.1;text-transform:uppercase;letter-spacing:.03em}
+#bwSeasonBanner .bw-count-colon{color:#bfc5b8;font-weight:700;font-size:18px;align-self:flex-start;padding-top:5px}
+#bwSeasonBanner .bw-central-note{color:#9fb9ca;font-size:10px;white-space:nowrap}
+#bwSeasonBanner .bw-central-note[hidden]{display:none!important}
+#bwSeasonBanner .bw-season-ornaments{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bwSeasonBanner .bw-season-ornaments span{position:absolute;left:var(--bw-x);top:var(--bw-y);font-size:var(--bw-size,15px);color:var(--bw-color,#f6d68b);opacity:.47;line-height:1;text-shadow:0 0 7px currentColor}
+
+/* Tiny, steady colored bulbs on a string. The names and their status colors are untouched. */
+body[data-bw-season="christmas"]{
+  --bw-bulbs:
+    radial-gradient(ellipse 3px 4px at 7px 6px,#ffddd9 0 18%,#f27272 40% 72%,transparent 100%),
+    radial-gradient(ellipse 3px 4px at 21px 6px,#fff2cb 0 18%,#f5cc6d 40% 72%,transparent 100%),
+    radial-gradient(ellipse 3px 4px at 35px 6px,#d5ffdc 0 18%,#72c9a1 40% 72%,transparent 100%),
+    radial-gradient(ellipse 3px 4px at 49px 6px,#d4efff 0 18%,#75baf4 40% 72%,transparent 100%),
+    linear-gradient(#557e6e,#557e6e);
+  --bw-bulb-size:56px 11px,56px 11px,56px 11px,56px 11px,100% 1px;
+}
+body[data-bw-season="christmas"] #bwSeasonBanner{padding-top:19px}
+body[data-bw-season="christmas"] #bwSeasonBanner::before,
+body[data-bw-season="christmas"] #alphaListPanel .card .nameRow .name::before,
+body[data-bw-season="christmas"] .crew-grid .crew h2::before,
+body[data-bw-season="christmas"] .power .secondary-copy strong::before,
+body[data-bw-season="christmas"] .cardTitle #officerName::before{
+  content:"";display:block;width:112px;max-width:100%;height:11px;
+  background-image:var(--bw-bulbs);background-size:var(--bw-bulb-size);
+  background-position:0 0,0 0,0 0,0 0,0 1px;background-repeat:repeat-x;
+  opacity:.94;filter:drop-shadow(0 0 2px #e5e7cb55);pointer-events:none;
+  margin:0 0 3px;flex:none;
+}
+body[data-bw-season="christmas"] #bwSeasonBanner::before{position:absolute;top:3px;left:9px;right:9px;width:auto;max-width:none;margin:0}
+body[data-bw-season="christmas"] .crew-grid .crew h2::before,
+body[data-bw-season="christmas"] .power .secondary-copy strong::before{margin-bottom:5px}
+
+/* Other holidays use small, non-intrusive name accents, not skill/status badges. */
+body[data-bw-season="newyear"]{--bw-name-icon:"✦";--bw-name-color:#f2cb78}
+body[data-bw-season="valentine"]{--bw-name-icon:"♥";--bw-name-color:#e9a3b4}
+body[data-bw-season="stpatrick"]{--bw-name-icon:"☘";--bw-name-color:#82c9a4}
+body[data-bw-season="independence"]{--bw-name-icon:"★";--bw-name-color:#ecb2af}
+body[data-bw-season="halloween"]{--bw-name-icon:"🎃";--bw-name-color:#ebb27c}
+body[data-bw-season="thanksgiving"]{--bw-name-icon:"🍂";--bw-name-color:#e5b17f}
+body[data-bw-season]:not([data-bw-season="christmas"]) #alphaListPanel .card .nameRow .name::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .crew-grid .crew h2::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .power .secondary-copy strong::after,
+body[data-bw-season]:not([data-bw-season="christmas"]) .cardTitle #officerName::after{
+  content:var(--bw-name-icon);content:var(--bw-name-icon) / "";display:inline-block;color:var(--bw-name-color);
+  font-size:.7em;margin-left:.45em;vertical-align:middle;opacity:.85;pointer-events:none;
+}
+body[data-bw-season="newyear"] #bwSeasonBanner{border-color:#8b8060;--bw-festive:#f7d98f}
+body[data-bw-season="valentine"] #bwSeasonBanner{--bw-festive:#f2b3c4}
+body[data-bw-season="stpatrick"] #bwSeasonBanner{--bw-festive:#a9e6b9}
+body[data-bw-season="independence"] #bwSeasonBanner{--bw-festive:#d6e9ff}
+body[data-bw-season="halloween"] #bwSeasonBanner{--bw-festive:#f3bd8b}
+body[data-bw-season="thanksgiving"] #bwSeasonBanner{--bw-festive:#efc190}
+
+/* Sparse edge particles only. Never capture clicks or cover the center of an officer's name. */
+#bwSeasonParticles{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
+#bwSeasonParticles span{position:absolute;top:-20px;left:var(--bw-x);font-size:var(--bw-size);line-height:1;color:var(--bw-color);opacity:.37;will-change:transform;
+ animation:bw-season-drift var(--bw-time) linear infinite;animation-delay:var(--bw-delay)}
+@keyframes bw-season-drift{from{transform:translate3d(0,-4px,0) rotate(0deg)}to{transform:translate3d(var(--bw-drift,8px),calc(100vh + 40px),0) rotate(75deg)}}
+@media(max-width:550px){
+ #bwSeasonBanner{padding:9px 6px;gap:5px 7px;margin:5px 0 8px}
+ #bwSeasonBanner .bw-season-message{font-size:12px;flex-basis:100%}
+ #bwSeasonBanner .bw-countdown{gap:4px}
+ #bwSeasonBanner .bw-count-unit{min-width:34px;padding:5px 5px 4px}
+ #bwSeasonBanner .bw-count-unit b{font-size:19px}
+ #bwSeasonBanner .bw-count-unit small{font-size:8px}
+ #bwSeasonBanner .bw-central-note{font-size:9px}
+ #bwSeasonBanner .bw-season-ornaments span{opacity:.3}
+}
+@media(max-width:350px){#bwSeasonBanner .bw-count-unit{min-width:29px;padding-inline:3px}#bwSeasonBanner .bw-count-unit b{font-size:17px}#bwSeasonBanner .bw-count-colon{font-size:15px}#bwSeasonBanner .bw-countdown{gap:3px}}
+@media(prefers-reduced-motion:reduce){#bwSeasonParticles{display:none!important}#bwSeasonParticles span{animation:none!important}}
