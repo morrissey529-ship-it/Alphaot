@@ -1,0 +1,128 @@
+/* Braidwood motion layer. Presentation only; no data, eligibility, refresh, or route changes. */
+:root{--bwm-accent:var(--bw-accent,#9ad9ff);--bwm-glow:color-mix(in srgb,var(--bwm-accent) 55%,transparent)}
+@media screen {
+ /* Same eligibility cue as before, without !important so a brief legitimate status transition can animate. */
+ #alphaListPanel .card:has(>.main>.num.off),
+ #alphaIEASPanel .ieas-card:has(.ieas-number-off){filter:grayscale(90%) brightness(82%);transition:filter .32s ease}
+ #alphaListPanel .card:has(>.main>.num.off):focus-within,
+ #alphaIEASPanel .ieas-card:has(.ieas-number-off):focus-within{filter:grayscale(80%) brightness(92%)}
+ /* Slow edge energy; translucent, fixed, noninteractive, no scrolling or reflow. */
+ #bwMotionAmbient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:strict}
+ #bwMotionAmbient::before{content:"";position:absolute;inset:-12%;background:
+   radial-gradient(ellipse at 0% 30%,color-mix(in srgb,var(--bwm-accent) 18%,transparent),transparent 49%),
+   radial-gradient(ellipse at 100% 77%,color-mix(in srgb,var(--bwm-accent) 14%,transparent),transparent 49%);
+   opacity:.55;animation:bwm-energy 22s ease-in-out infinite alternate}
+ @keyframes bwm-energy{0%{transform:translate3d(-2%,-4%,0) scale(1);opacity:.35}100%{transform:translate3d(3%,4%,0) scale(1.08);opacity:.76}}
+ #bwMotionAmbient .bw-motion-spark{position:absolute;left:var(--bwm-x);top:var(--bwm-y);width:3px;height:3px;border-radius:50%;background:var(--bwm-accent);box-shadow:0 0 6px var(--bwm-accent);opacity:0;animation:bwm-spark var(--bwm-t,17s) ease-in-out infinite;animation-delay:var(--bwm-delay,0s)}
+ @keyframes bwm-spark{0%,100%{opacity:0;transform:translate3d(0,12px,0)}35%{opacity:.48}75%{opacity:.32;transform:translate3d(5px,-24px,0)}}
+ html[data-bw-season] #bwMotionAmbient .bw-motion-spark{display:none} /* existing holiday particles stay in charge */
+ #bwMotionAmbient .bw-motion-burst{display:none;position:absolute;top:clamp(75px,15vh,160px);left:7%;width:3px;height:3px;border-radius:50%;color:#fcd486;background:currentColor;box-shadow:0 -29px 0 currentColor,20px -20px 0 var(--bwm-burst2,#fff4cf),29px 0 0 var(--bwm-burst3,#b8dbff),20px 20px 0 currentColor,0 29px 0 var(--bwm-burst2,#fff4cf),-20px 20px 0 var(--bwm-burst3,#b8dbff),-29px 0 0 currentColor,-20px -20px 0 var(--bwm-burst2,#fff4cf);animation:bwm-burst 13s ease-out infinite;opacity:0}
+ #bwMotionAmbient .bw-motion-burst:nth-last-child(1){left:auto;right:7%;top:27%;animation-delay:-6s}
+ html:is([data-bw-season="newyear"],[data-bw-season="independence"]) #bwMotionAmbient .bw-motion-burst{display:block}
+ html[data-bw-season="independence"] #bwMotionAmbient .bw-motion-burst{color:#ff8585;--bwm-burst2:#fff;--bwm-burst3:#84b7ff}
+ @keyframes bwm-burst{0%,76%,100%{opacity:0;transform:scale(.2)}79%{opacity:.62;transform:scale(.3)}89%{opacity:.42;transform:scale(1.25)}94%{opacity:0;transform:scale(1.5)}}
+ html[data-bw-season="halloween"] #bwMotionAmbient::before{background:radial-gradient(ellipse at 0% 73%,#c1a9df35,transparent 52%),radial-gradient(ellipse at 100% 25%,#eab67b23,transparent 50%);animation-duration:30s}
+ html[data-bw-season="halloween"] #bwMotionAmbient::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,#b7b0e137,transparent 35%);opacity:0;animation:bwm-distant-light 23s ease-in-out infinite}
+ @keyframes bwm-distant-light{0%,87%,100%{opacity:0}91%{opacity:.48}96%{opacity:0}}
+ /* Identity glints and pulse: a small decorative layer, never moving the title or text. */
+ :is(.container .site-head,.wrap .hero){position:relative}
+ .bw-motion-heading-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:1;opacity:.38}
+ .bw-motion-heading-sheen::before{content:"";position:absolute;top:0;left:0;width:22%;height:2px;background:linear-gradient(90deg,transparent,var(--bwm-accent),transparent);animation:bwm-heading-sheen 11s ease-in-out infinite;opacity:0}
+ @keyframes bwm-heading-sheen{0%,65%{transform:translateX(-110%);opacity:0}70%{opacity:.68}91%{transform:translateX(455%);opacity:.6}100%{transform:translateX(470%);opacity:0}}
+ .alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon{animation:bwm-emblem 7.5s ease-in-out infinite}
+ @keyframes bwm-emblem{0%,100%{outline:1px solid transparent;outline-offset:0}48%{outline:1px solid var(--bwm-glow);outline-offset:3px}75%{outline:1px solid transparent;outline-offset:5px}}
+ html[data-bw-season="halloween"] .alpha-command-mark::after{animation:bwm-pumpkin 7.5s ease-in-out infinite}
+ @keyframes bwm-pumpkin{0%,100%{opacity:.88}40%{opacity:1}63%{opacity:.78}82%{opacity:1}}
+ /* One subtle edge highlight, only on eligible cards actually in the viewport. */
+ .bw-motion-rail{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;overflow:hidden;opacity:.8;
+  background-image:linear-gradient(90deg,transparent,var(--bwm-glow),transparent),linear-gradient(180deg,transparent,var(--bwm-glow),transparent),linear-gradient(90deg,transparent,var(--bwm-glow),transparent),linear-gradient(180deg,transparent,var(--bwm-glow),transparent);
+  background-size:23% 1.5px,1.5px 44%,23% 1.5px,1.5px 44%;background-repeat:no-repeat;
+  background-position:-30% 0,100% -100%,130% 100%,0 200%;
+  animation:bwm-rail 10s linear infinite;animation-play-state:paused}
+ .bw-motion-rail[data-bwm-visible="true"]{animation-play-state:running}
+ @keyframes bwm-rail{
+  0%,43%{background-position:-30% 0,100% -100%,130% 100%,0 200%}
+  55%{background-position:130% 0,100% -100%,130% 100%,0 200%}
+  65%{background-position:130% 0,100% 200%,130% 100%,0 200%}
+  78%{background-position:130% 0,100% 200%,-30% 100%,0 200%}
+  89%,100%{background-position:130% 0,100% 200%,-30% 100%,0 -100%}
+ }
+ #record>.card{position:relative}
+ .bw-motion-feedback{position:absolute;inset:1px;border:2px solid #79e9ad;border-radius:inherit;box-shadow:inset 0 0 12px #7de5ab44,0 0 8px #79e9ad66;pointer-events:none;z-index:4}
+ /* Live list connection breathes only when confirmed ready. */
+ #otPhase2Freshness[data-state="ready"] .ot-phase2-dot{animation:bwm-live-dot 3.4s ease-out infinite}
+ @keyframes bwm-live-dot{0%,100%{box-shadow:0 0 0 0 #72d5a200}22%{box-shadow:0 0 0 1px #72d5a270}68%{box-shadow:0 0 0 6px #72d5a200}}
+ .alpha-tabs [role="tab"][aria-selected="true"]::after,.alpha-tabs [role="tab"][aria-selected="true"] .alpha-command-tab-icon{animation:bwm-dock 4.4s ease-in-out infinite}
+ @keyframes bwm-dock{0%,100%{opacity:.63}50%{opacity:1}}
+ .container .crew,.container .power,.container .contract{transition:transform .18s ease,filter .18s ease,border-color .2s ease}
+ .container :is(.crew,.power,.contract):active{transform:scale(.985);filter:brightness(1.1)}
+ @media(hover:hover){.container :is(.crew,.power,.contract):hover{filter:brightness(1.09)}}
+ /* True values remain in the DOM; optional short visual number roll uses an aria-hidden duplicate. */
+ .infoHub .stats .stat b[data-bwm-count]{position:relative;color:transparent!important;-webkit-text-fill-color:transparent!important}
+ .infoHub .stats .stat b[data-bwm-count]::after{content:attr(data-bwm-count);content:attr(data-bwm-count) / "";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--bwm-count-ink,#fff)!important;-webkit-text-fill-color:var(--bwm-count-ink,#fff)!important;text-shadow:none!important}
+ #alphaStatsPanel .otworked-medal{animation:bwm-medal-glint 9s ease-in-out infinite}
+ @keyframes bwm-medal-glint{0%,72%,100%{opacity:1}82%{opacity:.73}90%{opacity:1}}
+ #alphaStatsPanel .otstats-bar-fill{transform-origin:center bottom}
+ html[data-bwm-paused] :is(.bw-motion-spark,.bw-motion-burst,.bw-motion-rail,.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon,.ot-phase2-dot,.otworked-medal),html[data-bwm-paused] #bwMotionAmbient::before,html[data-bwm-paused] #bwMotionAmbient::after,html[data-bwm-paused] .bw-motion-heading-sheen::before{animation-play-state:paused!important}
+ html[data-bwm-paused] .alpha-tabs [role="tab"][aria-selected="true"]::after,html[data-bwm-paused] .alpha-tabs [role="tab"][aria-selected="true"] .alpha-command-tab-icon{animation-play-state:paused!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #bwMotionAmbient,.bw-motion-rail,.bw-motion-heading-sheen,.bw-motion-feedback{display:none!important}
+ .alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon,.ot-phase2-dot,.otworked-medal,
+ html[data-bw-season="halloween"] .alpha-command-mark::after,.alpha-tabs [role="tab"][aria-selected="true"]::after,.alpha-tabs [role="tab"][aria-selected="true"] .alpha-command-tab-icon{animation:none!important}
+ #alphaListPanel .card,#alphaIEASPanel .ieas-card,.container .crew,.container .power,.container .contract{transition:none!important}
+}
+@media print{#bwMotionAmbient,.bw-motion-rail,.bw-motion-feedback,.bw-motion-heading-sheen{display:none!important}}
+
+/* Visibility pass: clearly moving, never flashing, and still confined to decoration.
+   No motion is re-enabled when the device requests reduced motion. */
+@media screen and (prefers-reduced-motion:no-preference) {
+ :root{--bwm-glow:color-mix(in srgb,var(--bwm-accent) 86%,#fff 14%);--bwm-hot:color-mix(in srgb,var(--bwm-accent) 55%,#fff 45%)}
+ #bwMotionAmbient::before{background:
+   radial-gradient(ellipse at 0% 28%,color-mix(in srgb,var(--bwm-accent) 32%,transparent),transparent 53%),
+   radial-gradient(ellipse at 100% 75%,color-mix(in srgb,var(--bwm-accent) 27%,transparent),transparent 51%);
+   animation:bwm-energy-visible 13s ease-in-out infinite alternate}
+ @keyframes bwm-energy-visible{0%{transform:translate3d(-4%,-5%,0) scale(1);opacity:.42}100%{transform:translate3d(5%,5%,0) scale(1.13);opacity:.88}}
+ #bwMotionAmbient .bw-motion-spark{width:4px;height:4px;box-shadow:0 0 8px var(--bwm-accent);animation-name:bwm-spark-visible}
+ @keyframes bwm-spark-visible{0%,100%{opacity:0;transform:translate3d(0,16px,0)}30%{opacity:.76}75%{opacity:.54;transform:translate3d(8px,-35px,0)}}
+ #bwSeasonParticles span{font-size:calc(var(--bw-size) * 1.28);opacity:.65;text-shadow:0 0 5px currentColor}
+ /* A visible sweep from the left to the right of every identity heading. The
+    text itself stays still and unchanged; the sweep stays inside the card. */
+ .bw-motion-heading-sheen{opacity:1}
+ .bw-motion-heading-sheen::before{height:3px;width:28%;background:linear-gradient(90deg,transparent,var(--bwm-hot),transparent);animation:bwm-heading-line-visible 5.5s linear infinite;opacity:1}
+ .bw-motion-heading-sheen::after{content:"";position:absolute;inset:0 auto 0 0;width:36%;pointer-events:none;background:linear-gradient(105deg,transparent 8%,color-mix(in srgb,var(--bwm-accent) 16%,transparent) 51%,transparent 90%);animation:bwm-heading-glass-visible 5.5s linear infinite}
+ @keyframes bwm-heading-line-visible{0%{transform:translateX(-105%)}100%{transform:translateX(365%)}}
+ @keyframes bwm-heading-glass-visible{0%{transform:translateX(-105%)}100%{transform:translateX(290%)}}
+ .alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon{animation:bwm-emblem-visible 3.6s ease-in-out infinite;outline-offset:2px}
+ @keyframes bwm-emblem-visible{0%,100%{outline:1px solid color-mix(in srgb,var(--bwm-accent) 30%,transparent);outline-offset:1px}50%{outline:2px solid var(--bwm-accent);outline-offset:4px}}
+ body[data-bw-season] :is(.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon)::after{animation:bwm-icon-sway 3.6s ease-in-out infinite;transform-origin:center}
+ body:not([data-bw-season]) :is(.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon)>svg{animation:bwm-icon-sway 3.6s ease-in-out infinite;transform-origin:center}
+ body[data-bw-season] .wrap .hero h1::before{display:inline-block;animation:bwm-icon-sway 3.6s ease-in-out infinite}
+ @keyframes bwm-icon-sway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2.5px) rotate(4deg) scale(1.06)}}
+ html[data-bw-season="halloween"] .alpha-command-mark::after{animation:bwm-icon-sway 3.6s ease-in-out infinite,bwm-pumpkin 7.5s ease-in-out infinite}
+ /* More obvious moving highlight, without restoring the busy holiday lights
+    on individual cards. Only visible, eligible officers receive the rail. */
+ .bw-motion-rail{z-index:3;opacity:1;
+  background-image:linear-gradient(90deg,transparent,var(--bwm-hot) 50%,transparent),linear-gradient(180deg,transparent,var(--bwm-hot) 50%,transparent),linear-gradient(90deg,transparent,var(--bwm-hot) 50%,transparent),linear-gradient(180deg,transparent,var(--bwm-hot) 50%,transparent);
+  background-size:30% 3px,3px 48%,30% 3px,3px 48%;
+  animation-name:bwm-rail-visible;animation-duration:6s}
+ @keyframes bwm-rail-visible{
+  0%{background-position:-44% 0,100% -100%,144% 100%,0 210%}
+  25%{background-position:144% 0,100% -100%,144% 100%,0 210%}
+  50%{background-position:144% 0,100% 210%,144% 100%,0 210%}
+  75%{background-position:144% 0,100% 210%,-44% 100%,0 210%}
+  100%{background-position:144% 0,100% 210%,-44% 100%,0 -100%}
+ }
+ #alphaListPanel .card:has(>.bw-motion-rail[data-bwm-visible="true"]) .main>.num:not(.off),#alphaIEASPanel .ieas-card:has(>.bw-motion-rail[data-bwm-visible="true"]) .ieas-number:not(.ieas-number-off){animation:bwm-rank-visible 4.2s ease-in-out infinite;outline-offset:1px}
+ @keyframes bwm-rank-visible{0%,100%{outline:1px solid color-mix(in srgb,var(--bwm-accent) 22%,transparent)}50%{outline:2px solid color-mix(in srgb,var(--bwm-accent) 82%,transparent)}}
+ .alpha-tabs [role="tab"][aria-selected="true"]:not(:focus-visible){outline:1px solid var(--bwm-accent);outline-offset:-3px;animation:bwm-selected-visible 3.4s ease-in-out infinite}
+ @keyframes bwm-selected-visible{0%,100%{outline-color:color-mix(in srgb,var(--bwm-accent) 25%,transparent)}50%{outline-color:var(--bwm-hot);outline-width:2px}}
+ #otPhase2Freshness[data-state="ready"] .ot-phase2-dot{animation:bwm-live-visible 2.8s ease-out infinite}
+ @keyframes bwm-live-visible{0%,100%{box-shadow:0 0 0 0 #72d5a200}20%{box-shadow:0 0 0 2px #72d5a2b8}70%{box-shadow:0 0 0 9px #72d5a200}}
+ html[data-bwm-paused] .bw-motion-heading-sheen::after,
+ html[data-bwm-paused] :is(.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon)::after,
+ html[data-bwm-paused] :is(.alpha-command-mark,.container .emblem,.container .crew-symbol,.container .power-icon,.topbar .brand-icon)>svg,
+ html[data-bwm-paused] .wrap .hero h1::before,
+ html[data-bwm-paused] .alpha-tabs [role="tab"][aria-selected="true"],
+ html[data-bwm-paused] :is(.num,.ieas-number){animation-play-state:paused!important}
+}
