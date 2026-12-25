@@ -1,0 +1,25 @@
+/* Display-only roster contrast: distinguish non-active people without dimming text,
+   status colors, rank, call number, or admin controls. Applies in the default and
+   every scheduled seasonal theme. */
+@media screen {
+ #alphaListPanel .card[data-bw-roster-status="inactive"],
+ #alphaIEASPanel .ieas-card:has(.ieas-badge.ieas-unavailable),
+ #record[data-bw-roster-status="inactive"] .card {
+  background:linear-gradient(110deg,#101f2d,#091722 68%,#112131)!important;
+ }
+ #alphaListPanel .card[data-bw-roster-status="inactive"] :is(.actions,.editor,.reorderTools),
+ #alphaIEASPanel .ieas-card:has(.ieas-badge.ieas-unavailable) .ieas-card-tools,
+ #record[data-bw-roster-status="inactive"] .card :is(.cardHeader,.recent,#editPanel) {
+  background:#10202d!important;
+ }
+ body[data-bw-season] #alphaListPanel .card[data-bw-roster-status="inactive"],
+ body[data-bw-season] #alphaIEASPanel .ieas-card:has(.ieas-badge.ieas-unavailable),
+ body[data-bw-season] #record[data-bw-roster-status="inactive"] .card{
+  background:color-mix(in srgb,var(--bw-dark) 76%,#000)!important;
+ }
+ body[data-bw-season] #alphaListPanel .card[data-bw-roster-status="inactive"] :is(.actions,.editor,.reorderTools),
+ body[data-bw-season] #alphaIEASPanel .ieas-card:has(.ieas-badge.ieas-unavailable) .ieas-card-tools,
+ body[data-bw-season] #record[data-bw-roster-status="inactive"] .card :is(.cardHeader,.recent,#editPanel){
+  background:color-mix(in srgb,var(--bw-surface) 78%,#000)!important;
+ }
+}
